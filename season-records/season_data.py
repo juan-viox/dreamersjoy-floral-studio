@@ -46,6 +46,26 @@ STEM_PRICES = {
     "Spirea branch":                    3.50,
     "Scabiosa — soft":                  2.25,
     "Hellebore — white":                4.75,
+    # Winter — Northeast US, Dec 2026 estimates.
+    # Amaryllis carries a December holiday premium and softens through January.
+    # Everything else runs below fall peak: no dahlias, no peak-season garden roses.
+    "Amaryllis — white":                7.00,
+    "Amaryllis — burgundy":             7.50,
+    "Anemone — white, black centre":    2.75,
+    "Anemone — plum":                   2.75,
+    "Ranunculus — burgundy":            3.00,
+    "Hellebore — plum":                 5.25,
+    "Paperwhite narcissus":             2.00,
+    "Tweedia — pale blue":              2.50,
+    "Eryngium — steel blue":            2.50,
+    "Silver brunia":                    3.25,
+    "Eucalyptus — baby blue":           2.25,
+    "Dusty miller":                     1.75,
+    "Juniper branch — berried":         2.75,
+    "Cedar branch":                     2.25,
+    "Blue spruce branch":               2.50,
+    "Garden rose — burgundy":           5.75,
+    "Hypericum berry — burgundy":       2.00,
 }
 
 # ── Hard goods per size (vessel, mechanics, finishing) ─────────────────
@@ -189,6 +209,148 @@ FALL_2026 = {
 
 
 # ═══════════════════════════════════════════════════════════════════════
+#  SEASON — WINTER 2026/27
+# ═══════════════════════════════════════════════════════════════════════
+WINTER_2027 = {
+    "slug": "winter-2027",
+    "season": "Winter 2026/27",
+    "edit_name": "The Winter Edit",
+    "window": "December 21, 2026 – March 20, 2027",
+    "color_source": (
+        "Pantone® Fashion Color Trend Report — New York, Autumn/Winter 2026/2027, "
+        "anchored on Pantone® Color of the Year 2027"
+    ),
+    "color_source_note": (
+        "Drawn from the same official AW 26/27 report as The Fall Edit, plus Aqua Splash "
+        "(PANTONE 14-4812), named Color of the Year 2027 on December 1, 2026. Swatches are "
+        "sRGB approximations for screen — not for colour matching. Aqua Splash in particular "
+        "has no published Pantone hex; the value here is the widely used screen approximation. "
+        "Match to a physical chip before anything goes to print."
+    ),
+    "retail": {"Petite": 95, "Signature": 155, "Statement": 245, "Bouquet": 115},
+    "notes": [
+        "The Fall Edit took the warm half of the AW 26/27 report. Winter takes the cool half: "
+        "Neptune Green, All Aboard and Poseidon are the three colours from that same official "
+        "palette that Fall left unused. Same source, same method, opposite temperature.",
+        "Aqua Splash is the headline. It anchors Silver Thaw and returns as a 5% accent in "
+        "Garnet Hour, so the 2027 colour runs through the edit rather than sitting in one design.",
+        "No flower is dyed to reach the aqua. It comes from stems that are genuinely blue-green — "
+        "eryngium, tweedia, silver brunia, baby blue eucalyptus, dusty miller — all available "
+        "through a Northeast winter.",
+        "Retail held at Fall's prices. Winter stems run materially below fall peak — no dahlias, "
+        "no peak wedding-season garden roses — so product margin improves at every size without "
+        "a price rise.",
+        "Amaryllis is the exception and carries a December holiday premium ($7.00–7.50). It is "
+        "used once per design, as the single focal. Re-cost this sheet in mid-January, when "
+        "amaryllis softens and the margin on Juniper Smoke and Garnet Hour improves again.",
+        "Sizes are stated by VESSEL dimension: Petite 4–6\", Signature 7–9\", Statement 12–16\". "
+        "Vessels are bought per piece and subject to availability.",
+    ],
+    "designs": [
+        {
+            "name": "Silver Thaw",
+            "image": "winter-silver-thaw.webp",
+            "image_bouquet": "winter-bouquet-silver-thaw.webp",
+            "number": "Palette I",
+            "tagline": "Aqua splash, neptune green, frost, egret",
+            "style": (
+                "The modern one, and the reason this edit exists. Built almost entirely from white "
+                "and silver, with the aqua carried by foliage and texture rather than by any dyed "
+                "bloom — steel-blue eryngium, pale tweedia, silver brunia, baby blue eucalyptus. "
+                "The black centres of the white anemones are doing more work than they look like "
+                "they are: without them the whole thing goes bridal. Build it open and crystalline, "
+                "with air between every stem. Under-fill it. This is the January palette — it should "
+                "look like cold light, not like a holiday."
+            ),
+            "palette": [
+                ("14-4812 TCX", "Aqua Splash",   "#85CED1", "Anchor"),
+                ("14-6017 TCX", "Neptune Green", "#7FBB9E", "Primary"),
+                ("17-4005 TCX", "Underworld",    "#918F8C", "Bridge"),
+                ("11-0103 TCX", "Egret",         "#F0EBE1", "Breath"),
+                ("17-4140 TCX", "All Aboard",    "#5C97CB", "Accent — 5%"),
+            ],
+            "recipe": {
+                "Anemone — white, black centre": {"Petite": 2, "Signature": 3, "Statement": 5, "Bouquet": 4},
+                "Ranunculus — white":            {"Petite": 2, "Signature": 3, "Statement": 4, "Bouquet": 4},
+                "Tweedia — pale blue":           {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 2},
+                "Eryngium — steel blue":         {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 2},
+                "Silver brunia":                 {"Petite": 0, "Signature": 1, "Statement": 2, "Bouquet": 1},
+                "Hellebore — white":             {"Petite": 0, "Signature": 0, "Statement": 1, "Bouquet": 0},
+                "Eucalyptus — baby blue":        {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 2},
+                "Dusty miller":                  {"Petite": 1, "Signature": 1, "Statement": 2, "Bouquet": 1},
+            },
+        },
+        {
+            "name": "Juniper Smoke",
+            "image": "winter-juniper-smoke.webp",
+            "image_bouquet": "winter-bouquet-juniper-smoke.webp",
+            "number": "Palette II",
+            "tagline": "Poseidon, burnt olive, paperwhite, egret",
+            "style": (
+                "The December palette, and the direct descendant of Fall's Olive Smoke — same "
+                "restraint, colder air. Evergreen does the structural work: berried juniper for the "
+                "blue-black notes, cedar for width, blue spruce for the grey-green haze. A single "
+                "white amaryllis is the only focal, and it should sit high and slightly off-centre "
+                "so the greens read as the subject rather than as filler. Paperwhites bring the "
+                "scent, which matters more here than in any other design we run. Keep it herbal and "
+                "architectural; the moment it gains a bow it becomes holiday decor."
+            ),
+            "palette": [
+                ("19-4033 TCX", "Poseidon",       "#123955", "Anchor"),
+                ("18-0521 TCX", "Burnt Olive",    "#5A5641", "Primary"),
+                ("14-6017 TCX", "Neptune Green",  "#7FBB9E", "Bridge"),
+                ("11-0103 TCX", "Egret",          "#F0EBE1", "Breath"),
+                ("15-1213 TCX", "Candied Ginger", "#C1A18B", "Accent — 10%"),
+            ],
+            "recipe": {
+                "Amaryllis — white":        {"Petite": 1, "Signature": 1, "Statement": 2, "Bouquet": 1},
+                "Paperwhite narcissus":     {"Petite": 3, "Signature": 4, "Statement": 6, "Bouquet": 4},
+                "Hellebore — white":        {"Petite": 0, "Signature": 1, "Statement": 2, "Bouquet": 1},
+                "Juniper branch — berried": {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 2},
+                "Cedar branch":             {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 2},
+                "Blue spruce branch":       {"Petite": 0, "Signature": 1, "Statement": 2, "Bouquet": 1},
+                "Lisianthus — cream":       {"Petite": 1, "Signature": 2, "Statement": 2, "Bouquet": 2},
+                "Nigella pods":             {"Petite": 0, "Signature": 0, "Statement": 0, "Bouquet": 1},
+            },
+        },
+        {
+            "name": "Garnet Hour",
+            "image": "winter-garnet-hour.webp",
+            "image_bouquet": "winter-bouquet-garnet-hour.webp",
+            "number": "Palette III",
+            "tagline": "Red mahogany, festival fuchsia, poseidon",
+            "style": (
+                "The evening palette, and the one that carries Valentine's. It shares an anchor with "
+                "Fall's Mahogany Dusk and then goes the other way: the bridge is navy rather than "
+                "toffee, and the accent is a flick of aqua rather than warm pink, which flips the "
+                "whole thing cold. Burgundy amaryllis holds the height, plum anemones carry the mass, "
+                "and the fuchsia is a 10% note — any more and it stops reading as winter. The two or "
+                "three steel-blue eryngium are not decoration; they are what keeps this from looking "
+                "like a Valentine's bouquet from a supermarket. Built to hold a candlelit table."
+            ),
+            "palette": [
+                ("19-1521 TCX", "Red Mahogany",     "#5B3139", "Anchor"),
+                ("19-2434 TCX", "Festival Fuchsia", "#9E2469", "Primary"),
+                ("19-4033 TCX", "Poseidon",         "#123955", "Bridge"),
+                ("11-0103 TCX", "Egret",            "#F0EBE1", "Breath"),
+                ("14-4812 TCX", "Aqua Splash",      "#85CED1", "Accent — 5%"),
+            ],
+            "recipe": {
+                "Amaryllis — burgundy":        {"Petite": 1, "Signature": 1, "Statement": 2, "Bouquet": 1},
+                "Anemone — plum":              {"Petite": 2, "Signature": 3, "Statement": 5, "Bouquet": 4},
+                "Ranunculus — burgundy":       {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 3},
+                "Hellebore — plum":            {"Petite": 0, "Signature": 1, "Statement": 2, "Bouquet": 1},
+                "Garden rose — burgundy":      {"Petite": 0, "Signature": 0, "Statement": 1, "Bouquet": 0},
+                "Hypericum berry — burgundy":  {"Petite": 1, "Signature": 1, "Statement": 2, "Bouquet": 2},
+                "Eryngium — steel blue":       {"Petite": 0, "Signature": 1, "Statement": 1, "Bouquet": 1},
+                "Dusty miller":                {"Petite": 1, "Signature": 1, "Statement": 1, "Bouquet": 1},
+            },
+        },
+    ],
+}
+
+
+# ═══════════════════════════════════════════════════════════════════════
 #  SEASON — MOTHER'S DAY 2026  (archive record)
 # ═══════════════════════════════════════════════════════════════════════
 MOTHERS_DAY_2026 = {
@@ -284,4 +446,4 @@ MOTHERS_DAY_2026 = {
     ],
 }
 
-SEASONS = [FALL_2026, MOTHERS_DAY_2026]
+SEASONS = [WINTER_2027, FALL_2026, MOTHERS_DAY_2026]

@@ -8,7 +8,7 @@ import type { NextConfig } from "next";
  */
 const STATIC_MARKETING_PAGES = [
   'shop',
-  'fall-edit',
+  'winter-edit',
   'subscriptions',
   'our-process',
   'studio-series',
@@ -48,7 +48,11 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
-      { source: '/mothers-day', destination: '/fall-edit', permanent: true },
+      // Each retired season points at the one currently running, so old
+      // links and anything already indexed land on live stock rather than
+      // on an edit whose flowers are months out of date.
+      { source: '/mothers-day', destination: '/winter-edit', permanent: true },
+      { source: '/fall-edit', destination: '/winter-edit', permanent: true },
     ];
   },
 

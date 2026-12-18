@@ -325,11 +325,54 @@ if __name__ == "__main__":
     jobs = [build(s) for s in SEASONS]
     for h, p in jobs:
         print("html:", h)
+    # Resolve Playwright and Chromium at runtime instead of pinning paths. The
+    # build machine is rebuilt periodically; when it is, both the package
+    # location and the browser's versioned directory change, which used to
+    # break this script on a fresh machine for no reason of its own.
     with open(os.path.join(HERE, "_topdf.js"), "w") as f:
         f.write("""
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const fs = require('fs');
+const path = require('path');
+
+function loadPlaywright() {
+  const candidates = [
+    'playwright',
+    '/opt/node-tools/node_modules/playwright',
+    '/opt/node22/lib/node_modules/playwright',
+  ];
+  for (const c of candidates) {
+    try { return require(c); } catch (e) { /* try the next */ }
+  }
+  throw new Error('Playwright not found. Tried: ' + candidates.join(', '));
+}
+
+function findChromium() {
+  const root = '/opt/pw-browsers';
+  const direct = path.join(root, 'chromium', 'chrome-linux', 'chrome');
+  if (fs.existsSync(direct)) return direct;
+  if (fs.existsSync(root)) {
+    const versioned = fs.readdirSync(root)
+      .filter((d) => /^chromium-\\d+$/.test(d))
+      .sort().reverse()
+      .map((d) => path.join(root, d, 'chrome-linux', 'chrome'))
+      .find((p) => fs.existsSync(p));
+    if (versioned) return versioned;
+  }
+  return null;
+}
+
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+  const { chromium } = loadPlaywright();
+
+  let b;
+  try {
+    b = await chromium.launch();           // preferred: let Playwright choose
+  } catch (err) {
+    const exe = findChromium();            // fallback: point it at the binary
+    if (!exe) throw err;
+    b = await chromium.launch({ executablePath: exe });
+  }
+
   const pg = await b.newPage();
   for (const [h, p] of JSON.parse(process.argv[2])) {
     await pg.goto('file://' + h, { waitUntil: 'networkidle' });

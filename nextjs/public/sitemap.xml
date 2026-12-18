@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://dreamersjoystudio.com/</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,22 +13,22 @@
   </url>
   <url>
     <loc>https://dreamersjoystudio.com/shop</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://dreamersjoystudio.com/cinematic/assets/images/palette-softgarden-signature.webp</image:loc>
+      <image:loc>https://dreamersjoystudio.com/cinematic/assets/images/winter-softgarden-signature.webp</image:loc>
       <image:caption>Seasonal floral collections — Soft Garden, Dusty Romantic, Citrus Sculptural</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://dreamersjoystudio.com/fall-edit</loc>
-    <lastmod>2026-04-27</lastmod>
+    <loc>https://dreamersjoystudio.com/winter-edit</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://dreamersjoystudio.com/cinematic/assets/images/mothersday-quiet-bloom.webp</image:loc>
-      <image:caption>Mother's Day — The Spring Edit</image:caption>
+      <image:loc>https://dreamersjoystudio.com/cinematic/assets/images/winter-silver-thaw.webp</image:loc>
+      <image:caption>The Winter Edit — Silver Thaw, Juniper Smoke, Garnet Hour</image:caption>
     </image:image>
   </url>
   <url>
