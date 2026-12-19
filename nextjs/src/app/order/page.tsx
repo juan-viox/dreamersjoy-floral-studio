@@ -4,42 +4,51 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 const arrangements = [
-  // ═══ THE FALL EDIT ═══
-  { id: 'fall-burnt-ember-petite', name: 'Fall Edit — Burnt Ember (Petite Centerpiece)', price: '$95', desc: '4–6" vessel. Rust and café au lait dahlias, terracotta butterfly ranunculus, trailing amaranthus, copper beech.', category: 'The Fall Edit — Centerpieces' },
-  { id: 'fall-burnt-ember-signature', name: 'Fall Edit — Burnt Ember (Signature Centerpiece)', price: '$155', desc: '7–9" vessel. Rust and café au lait dahlias, terracotta butterfly ranunculus, trailing amaranthus, copper beech.', category: 'The Fall Edit — Centerpieces' },
-  { id: 'fall-burnt-ember-statement', name: 'Fall Edit — Burnt Ember (Statement Centerpiece)', price: '$245', desc: '12–16" vessel. Rust and café au lait dahlias, terracotta butterfly ranunculus, trailing amaranthus, copper beech.', category: 'The Fall Edit — Centerpieces' },
-  { id: 'fall-burnt-ember-bouquet', name: 'Fall Edit — Burnt Ember (Hand-Tied Bouquet)', price: '$115', desc: 'Hand-tied, wrapped in unbleached paper. Rust and café au lait dahlias, terracotta butterfly ranunculus, trailing amaranthus, copper beech.', category: 'The Fall Edit — Hand-Tied Bouquets' },
-  { id: 'fall-olive-smoke-petite', name: 'Fall Edit — Olive Smoke (Petite Centerpiece)', price: '$95', desc: '4–6" vessel. Olive branch, smokebush, green hellebore, white spider chrysanthemum, nigella pods.', category: 'The Fall Edit — Centerpieces' },
-  { id: 'fall-olive-smoke-signature', name: 'Fall Edit — Olive Smoke (Signature Centerpiece)', price: '$155', desc: '7–9" vessel. Olive branch, smokebush, green hellebore, white spider chrysanthemum, nigella pods.', category: 'The Fall Edit — Centerpieces' },
-  { id: 'fall-olive-smoke-statement', name: 'Fall Edit — Olive Smoke (Statement Centerpiece)', price: '$245', desc: '12–16" vessel. Olive branch, smokebush, green hellebore, white spider chrysanthemum, nigella pods.', category: 'The Fall Edit — Centerpieces' },
-  { id: 'fall-olive-smoke-bouquet', name: 'Fall Edit — Olive Smoke (Hand-Tied Bouquet)', price: '$115', desc: 'Hand-tied, wrapped in unbleached paper. Olive branch, smokebush, green hellebore, white spider chrysanthemum, nigella pods.', category: 'The Fall Edit — Hand-Tied Bouquets' },
-  { id: 'fall-mahogany-dusk-petite', name: 'Fall Edit — Mahogany Dusk (Petite Centerpiece)', price: '$95', desc: '4–6" vessel. Burgundy dahlias, antique dusty-rose garden roses, chocolate cosmos, plum scabiosa.', category: 'The Fall Edit — Centerpieces' },
-  { id: 'fall-mahogany-dusk-signature', name: 'Fall Edit — Mahogany Dusk (Signature Centerpiece)', price: '$155', desc: '7–9" vessel. Burgundy dahlias, antique dusty-rose garden roses, chocolate cosmos, plum scabiosa.', category: 'The Fall Edit — Centerpieces' },
-  { id: 'fall-mahogany-dusk-statement', name: 'Fall Edit — Mahogany Dusk (Statement Centerpiece)', price: '$245', desc: '12–16" vessel. Burgundy dahlias, antique dusty-rose garden roses, chocolate cosmos, plum scabiosa.', category: 'The Fall Edit — Centerpieces' },
-  { id: 'fall-mahogany-dusk-bouquet', name: 'Fall Edit — Mahogany Dusk (Hand-Tied Bouquet)', price: '$115', desc: 'Hand-tied, wrapped in unbleached paper. Burgundy dahlias, antique dusty-rose garden roses, chocolate cosmos, plum scabiosa.', category: 'The Fall Edit — Hand-Tied Bouquets' },
+  // ═══ THE WINTER EDIT ═══
+  { id: 'winter-spiced-cream-petite', name: 'Winter Edit — Spiced Cream (Petite Centerpiece)', price: '$95', desc: '4–6" vessel. Toffee garden roses, cappuccino ranunculus, cream lisianthus, dusty miller.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-spiced-cream-signature', name: 'Winter Edit — Spiced Cream (Signature Centerpiece)', price: '$155', desc: '7–9" vessel. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, nigella pods, dusty miller.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-spiced-cream-statement', name: 'Winter Edit — Spiced Cream (Statement Centerpiece)', price: '$245', desc: '12–16" vessel. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, white hellebore, nigella pods, bleached birch, dusty miller.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-spiced-cream-bouquet', name: 'Winter Edit — Spiced Cream (Hand-Tied Bouquet)', price: '$115', desc: 'Hand-tied, wrapped in unbleached paper. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, nigella pods.', category: 'The Winter Edit — Hand-Tied Bouquets' },
+  { id: 'winter-juniper-smoke-petite', name: 'Winter Edit — Juniper Smoke (Petite Centerpiece)', price: '$95', desc: '4–6" vessel. White amaryllis, paperwhite narcissus, cream lisianthus, berried juniper, cedar.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-juniper-smoke-signature', name: 'Winter Edit — Juniper Smoke (Signature Centerpiece)', price: '$155', desc: '7–9" vessel. White amaryllis, paperwhite narcissus, white hellebore, cream lisianthus, berried juniper, cedar, blue spruce.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-juniper-smoke-statement', name: 'Winter Edit — Juniper Smoke (Statement Centerpiece)', price: '$245', desc: '12–16" vessel. Two white amaryllis, paperwhite narcissus, white hellebore, cream lisianthus, berried juniper, cedar, blue spruce.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-juniper-smoke-bouquet', name: 'Winter Edit — Juniper Smoke (Hand-Tied Bouquet)', price: '$115', desc: 'Hand-tied, wrapped in unbleached paper. White amaryllis, paperwhite narcissus, white hellebore, berried juniper, cedar.', category: 'The Winter Edit — Hand-Tied Bouquets' },
+  { id: 'winter-garnet-hour-petite', name: 'Winter Edit — Garnet Hour (Petite Centerpiece)', price: '$95', desc: '4–6" vessel. Burgundy amaryllis, plum anemone, oxblood ranunculus, burgundy hypericum, dusty miller.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-garnet-hour-signature', name: 'Winter Edit — Garnet Hour (Signature Centerpiece)', price: '$155', desc: '7–9" vessel. Burgundy amaryllis, plum anemone, oxblood ranunculus, black-plum hellebore, burgundy hypericum, steel-blue eryngium.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-garnet-hour-statement', name: 'Winter Edit — Garnet Hour (Statement Centerpiece)', price: '$245', desc: '12–16" vessel. Two burgundy amaryllis, plum anemone, oxblood ranunculus, black-plum hellebore, burgundy garden rose, steel-blue eryngium.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-garnet-hour-bouquet', name: 'Winter Edit — Garnet Hour (Hand-Tied Bouquet)', price: '$115', desc: 'Hand-tied, wrapped in unbleached paper. Burgundy amaryllis, plum anemone, oxblood ranunculus, black-plum hellebore, burgundy hypericum.', category: 'The Winter Edit — Hand-Tied Bouquets' },
+  { id: 'winter-silver-thaw-petite', name: 'Winter Edit — Silver Thaw (Petite Centerpiece)', price: '$95', desc: '4–6" vessel. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, baby blue eucalyptus, dusty miller.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-silver-thaw-signature', name: 'Winter Edit — Silver Thaw (Signature Centerpiece)', price: '$155', desc: '7–9" vessel. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, silver brunia, baby blue eucalyptus.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-silver-thaw-statement', name: 'Winter Edit — Silver Thaw (Statement Centerpiece)', price: '$245', desc: '12–16" vessel. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, silver brunia, white hellebore, baby blue eucalyptus.', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-silver-thaw-bouquet', name: 'Winter Edit — Silver Thaw (Hand-Tied Bouquet)', price: '$115', desc: 'Hand-tied, wrapped in unbleached paper. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, silver brunia.', category: 'The Winter Edit — Hand-Tied Bouquets' },
   // ═══ HAND-TIED BOUQUETS ═══
   { id: 'small-bouquet', name: 'Small Bouquet', price: '$75+', desc: 'A delicate, thoughtfully composed bouquet. Perfect for simple gestures and everyday moments.', category: 'Hand-Tied Bouquets' },
   { id: 'medium-bouquet', name: 'Medium Bouquet', price: '$95 – $125', desc: 'A balanced, fuller bouquet with a curated mix of seasonal florals.', category: 'Hand-Tied Bouquets' },
   { id: 'large-bouquet', name: 'Large Bouquet', price: '$125 – $165', desc: 'An abundant, expressive bouquet with layered blooms and natural movement.', category: 'Hand-Tied Bouquets' },
   { id: 'signature-bouquet', name: 'Signature Bouquet', price: '$165+', desc: 'A luxurious hand-tied bouquet featuring carefully selected stems. Designed for gifting and special occasions.', category: 'Hand-Tied Bouquets' },
   // ═══ COLLECTION I · SOFT GARDEN ═══
-  { id: 'softgarden-petite', name: 'Soft Garden — Petite', price: '$85+', desc: 'Garden roses, ranunculus, sweet pea. Delicate and quietly present. Ivory, blush, pale peach, soft green.', category: 'Collection I — Soft Garden' },
-  { id: 'softgarden-signature', name: 'Soft Garden — Signature', price: '$125+', desc: 'Garden roses, lisianthus, scabiosa. Fuller presence, airy feel. Our most-loved scale in the Soft Garden palette.', category: 'Collection I — Soft Garden' },
-  { id: 'softgarden-statement', name: 'Soft Garden — Statement', price: '$175+', desc: 'Garden roses, sweet pea, jasmine vine, spirea branches. Sculptural presence in soft, romantic tones.', category: 'Collection I — Soft Garden' },
+  { id: 'softgarden-petite', name: 'Soft Garden — Petite', price: '$85+', desc: 'Garden roses, ranunculus, white anemone. Delicate and quietly present. Ivory, blush, pale blue, soft green.', category: 'Collection I — Soft Garden' },
+  { id: 'softgarden-signature', name: 'Soft Garden — Signature', price: '$125+', desc: 'Garden roses, lisianthus, hellebore. Fuller presence, airy feel. Our most-loved scale in the Soft Garden palette.', category: 'Collection I — Soft Garden' },
+  { id: 'softgarden-statement', name: 'Soft Garden — Statement', price: '$175+', desc: 'Ranunculus, anemone, paperwhite, bare winter branches. Sculptural presence in soft, quiet tones.', category: 'Collection I — Soft Garden' },
   // ═══ COLLECTION II · DUSTY ROMANTIC ═══
-  { id: 'dustyromantic-petite', name: 'Dusty Romantic — Petite', price: '$85+', desc: 'Garden roses in deeper tones, scabiosa, astilbe. Moody and intimate. Mauve, antique rose, dusty blush.', category: 'Collection II — Dusty Romantic' },
-  { id: 'dustyromantic-signature', name: 'Dusty Romantic — Signature', price: '$125+', desc: 'Garden roses, hellebore, scabiosa, astilbe. Rich and textured compositions with layered tones.', category: 'Collection II — Dusty Romantic' },
-  { id: 'dustyromantic-statement', name: 'Dusty Romantic — Statement', price: '$175+', desc: 'Garden roses, scabiosa, astilbe, spirea. Softly dramatic, with moodier depth and structure.', category: 'Collection II — Dusty Romantic' },
+  { id: 'dustyromantic-petite', name: 'Dusty Romantic — Petite', price: '$85+', desc: 'Garden roses in deeper tones, plum anemone, hellebore. Moody and intimate. Mauve, antique rose, dusty blush.', category: 'Collection II — Dusty Romantic' },
+  { id: 'dustyromantic-signature', name: 'Dusty Romantic — Signature', price: '$125+', desc: 'Garden roses, hellebore, plum anemone, hypericum berry. Rich and textured compositions with layered tones.', category: 'Collection II — Dusty Romantic' },
+  { id: 'dustyromantic-statement', name: 'Dusty Romantic — Statement', price: '$175+', desc: 'Burgundy amaryllis, garden roses, hellebore, dark branches. Softly dramatic, with moodier depth and structure.', category: 'Collection II — Dusty Romantic' },
   // ═══ COLLECTION III · CITRUS SCULPTURAL ═══
-  { id: 'citrussculptural-petite', name: 'Citrus Sculptural — Petite', price: '$85+', desc: 'Garden roses, ranunculus, tulips. Modern and expressive. Apricot, coral, butter yellow, soft green.', category: 'Collection III — Citrus Sculptural' },
-  { id: 'citrussculptural-signature', name: 'Citrus Sculptural — Signature', price: '$125+', desc: 'Garden roses, ranunculus, select orchid accents. Warm, expressive, with structural detail.', category: 'Collection III — Citrus Sculptural' },
-  { id: 'citrussculptural-statement', name: 'Citrus Sculptural — Statement', price: '$175+', desc: 'Garden roses, tulips, orchids, spirea. Modern and elevated with sculptural, tropical accents.', category: 'Collection III — Citrus Sculptural' },
+  { id: 'citrussculptural-petite', name: 'Citrus Sculptural — Petite', price: '$85+', desc: 'Apricot ranunculus, coral anemone, forced tulips. Modern and expressive. Apricot, coral, butter yellow, soft green.', category: 'Collection III — Citrus Sculptural' },
+  { id: 'citrussculptural-signature', name: 'Citrus Sculptural — Signature', price: '$125+', desc: 'Ranunculus, mimosa, forced tulips, select orchid accents. Warm, expressive, with structural detail.', category: 'Collection III — Citrus Sculptural' },
+  { id: 'citrussculptural-statement', name: 'Citrus Sculptural — Statement', price: '$175+', desc: 'Mimosa, forced tulips, kumquat branches, orchids. Modern and elevated with sculptural winter accents.', category: 'Collection III — Citrus Sculptural' },
   // ═══ SEASONAL ARRANGEMENTS (legacy / custom sizing) ═══
   { id: 'petite', name: 'Petite Arrangement', price: '$85+', desc: 'A refined touch for intimate spaces. Perfect for a bedside, powder room, or thoughtful gesture.', category: 'Seasonal Arrangements' },
   { id: 'signature', name: 'Signature Arrangement', price: '$125+', desc: 'Our most-loved arrangement size. Designed to elevate dining tables, entryways, and everyday living.', category: 'Seasonal Arrangements' },
   { id: 'statement', name: 'Statement Arrangement', price: '$175+', desc: 'Sculptural and expressive. Designed to anchor a space and draw the eye with effortless presence.', category: 'Seasonal Arrangements' },
   { id: 'collectors', name: "Collector’s Piece", price: '$250+', desc: 'One-of-a-kind and highly composed. Designed for those who appreciate exceptional floral work.', category: 'Seasonal Arrangements' },
 ]
+
+// The seasonal edit currently running. /winter-edit links here as
+// /order?collection=winter-edit; both values change together each season.
+const EDIT_SLUG = 'winter-edit'
+const EDIT_LABEL = 'Winter Edit'
 
 const colorOptions = ['Soft & Neutral', 'Romantic Pastels', 'Rich & Moody', "Designer’s Choice"]
 
@@ -50,15 +59,15 @@ export default function OrderPage() {
   const [form, setForm] = useState({ date: '', recipientName: '', address: '', cardMessage: '', deliveryNotes: '', name: '', email: '', phone: '' })
   const [submitting, setSubmitting] = useState(false)
   const [done, setDone] = useState(false)
-  const [highlightFall, setHighlightFall] = useState(false)
+  const [highlightEdit, setHighlightEdit] = useState(false)
 
   useEffect(() => {
     if (typeof window === 'undefined') return
     const params = new URLSearchParams(window.location.search)
-    if (params.get('collection') === 'fall-edit') {
-      setHighlightFall(true)
+    if (params.get('collection') === EDIT_SLUG) {
+      setHighlightEdit(true)
       setTimeout(() => {
-        const el = document.getElementById('fall-category')
+        const el = document.getElementById('edit-category')
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 400)
     }
@@ -130,8 +139,8 @@ export default function OrderPage() {
           <div>
             <p style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#6B7C6E', marginBottom: 24 }}>Step 1 &mdash; Select Your Arrangement</p>
             {Array.from(new Set(arrangements.map(a => a.category))).map(category => (
-              <div key={category} id={category.includes("Fall Edit") ? 'fall-category' : undefined} style={{ marginBottom: 32, padding: category.includes("Fall Edit") && highlightFall ? '20px 24px' : 0, background: category.includes("Fall Edit") && highlightFall ? 'rgba(139,115,85,0.04)' : 'transparent', border: category.includes("Fall Edit") && highlightFall ? '1px solid rgba(139,115,85,0.2)' : 'none', borderRadius: 4 }}>
-                <p style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.15em', textTransform: 'uppercase', color: category.includes("Fall Edit") ? '#8B7355' : 'rgba(51,65,85,0.5)', marginBottom: 14, paddingBottom: 8, borderBottom: '1px solid rgba(201,184,168,0.3)' }}>{category}</p>
+              <div key={category} id={category.includes(EDIT_LABEL) ? 'edit-category' : undefined} style={{ marginBottom: 32, padding: category.includes(EDIT_LABEL) && highlightEdit ? '20px 24px' : 0, background: category.includes(EDIT_LABEL) && highlightEdit ? 'rgba(139,115,85,0.04)' : 'transparent', border: category.includes(EDIT_LABEL) && highlightEdit ? '1px solid rgba(139,115,85,0.2)' : 'none', borderRadius: 4 }}>
+                <p style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.15em', textTransform: 'uppercase', color: category.includes(EDIT_LABEL) ? '#8B7355' : 'rgba(51,65,85,0.5)', marginBottom: 14, paddingBottom: 8, borderBottom: '1px solid rgba(201,184,168,0.3)' }}>{category}</p>
                 <div style={{ display: 'grid', gap: 16 }}>
                   {arrangements.filter(a => a.category === category).map(a => (
                     <button key={a.id} id={`arrangement-${a.id}`} onClick={() => setSelected(a.name)} style={{

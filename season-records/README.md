@@ -10,7 +10,8 @@ format every time, so seasons and years can be compared side by side.
 |---|---|
 | `season_data.py` | **The only file you edit.** Stem prices, hard goods, labour rate, and one dict per season. |
 | `build_season_record.py` | Renders each season in `SEASONS` to HTML + print-ready PDF. |
-| `DreamersJoy_Season_Record_fall_2026.pdf` | Fall 2026 — The Fall Edit |
+| `DreamersJoy_Season_Record_winter_2027.pdf` | Winter 2026/27 — The Winter Edit (**currently running**, Dec 21 2026 – Mar 20 2027) |
+| `DreamersJoy_Season_Record_fall_2026.pdf` | Fall 2026 — The Fall Edit (archive) |
 | `DreamersJoy_Season_Record_mothers_day_2026.pdf` | Mother's Day 2026 — The Spring Edit (archive) |
 | `Fall_2026_Palette_Board.png` | Fall 2026 palette board |
 
