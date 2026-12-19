@@ -66,6 +66,8 @@ STEM_PRICES = {
     "Blue spruce branch":               2.50,
     "Garden rose — burgundy":           5.75,
     "Hypericum berry — burgundy":       2.00,
+    "Ranunculus — cappuccino":          3.25,
+    "Bleached birch branch":            2.50,
 }
 
 # ── Hard goods per size (vessel, mechanics, finishing) ─────────────────
@@ -221,19 +223,20 @@ WINTER_2027 = {
         "anchored on Pantone® Color of the Year 2027"
     ),
     "color_source_note": (
-        "Drawn from the same official AW 26/27 report as The Fall Edit, plus Aqua Splash "
-        "(PANTONE 14-4812), named Color of the Year 2027 on December 1, 2026. Swatches are "
-        "sRGB approximations for screen — not for colour matching. Aqua Splash in particular "
-        "has no published Pantone hex; the value here is the widely used screen approximation. "
-        "Match to a physical chip before anything goes to print."
+        "Colours are developed from the same official AW 26/27 trend report used for The Fall "
+        "Edit, plus the 2027 Colour of the Year announced on December 1, 2026. The names in this "
+        "record are DreamersJoy's own — the trend report is the starting point, not the label. "
+        "Swatches are screen approximations and are close rather than exact; match to the stem "
+        "or a physical chip before anything goes to print."
     ),
     "retail": {"Petite": 95, "Signature": 155, "Statement": 245, "Bouquet": 115},
     "notes": [
-        "The Fall Edit took the warm half of the AW 26/27 report. Winter takes the cool half: "
-        "Neptune Green, All Aboard and Poseidon are the three colours from that same official "
-        "palette that Fall left unused. Same source, same method, opposite temperature.",
-        "Aqua Splash is the headline. It anchors Silver Thaw and returns as a 5% accent in "
-        "Garnet Hour, so the 2027 colour runs through the edit rather than sitting in one design.",
+        "The Fall Edit took the warm half of this season's trend report. Winter takes the cool "
+        "half — the blues, blue-greens and deep navies that Fall left unused. Same source, same "
+        "method, opposite temperature.",
+        "The soft aqua is the headline colour of the season. It anchors Silver Thaw as First "
+        "Thaw and returns as a 5% accent in Garnet Hour as Iced Thistle, so it runs through the "
+        "edit rather than sitting in one design.",
         "No flower is dyed to reach the aqua. It comes from stems that are genuinely blue-green — "
         "eryngium, tweedia, silver brunia, baby blue eucalyptus, dusty miller — all available "
         "through a Northeast winter.",
@@ -248,36 +251,46 @@ WINTER_2027 = {
     ],
     "designs": [
         {
-            "name": "Silver Thaw",
-            "image": "winter-silver-thaw.webp",
-            "image_bouquet": "winter-bouquet-silver-thaw.webp",
+            "name": "Spiced Cream",
+            "image": "winter-spiced-cream.webp",
+            "image_bouquet": "winter-bouquet-spiced-cream.webp",
             "number": "Palette I",
-            "tagline": "Aqua splash, neptune green, frost, egret",
+            "tagline": "Gingerbread, fresh cream, winter stone, pressed olive",
             "style": (
-                "The modern one, and the reason this edit exists. Built almost entirely from white "
-                "and silver, with the aqua carried by foliage and texture rather than by any dyed "
-                "bloom — steel-blue eryngium, pale tweedia, silver brunia, baby blue eucalyptus. "
-                "The black centres of the white anemones are doing more work than they look like "
-                "they are: without them the whole thing goes bridal. Build it open and crystalline, "
-                "with air between every stem. Under-fill it. This is the January palette — it should "
-                "look like cold light, not like a holiday."
+                "The neutral one, and the one that will sell hardest this season — brown is where "
+                "the eye is right now, and this is brown done as a florist does it rather than as a "
+                "colour trend. Toffee garden roses and cappuccino ranunculus carry the mass; the "
+                "cream amaryllis is the only pale note and it sits high. Everything else is texture: "
+                "nigella pods, bleached birch, a little dusty miller for the cold grey. It reads warm "
+                "without reading autumn, which is the whole trick — no orange, no rust, no yellow. "
+                "Build it tight and low. It belongs on a dining table that gets used."
             ),
             "palette": [
-                ("14-4812 TCX", "Aqua Splash",   "#85CED1", "Anchor"),
-                ("14-6017 TCX", "Neptune Green", "#7FBB9E", "Primary"),
-                ("17-4005 TCX", "Underworld",    "#918F8C", "Bridge"),
-                ("11-0103 TCX", "Egret",         "#F0EBE1", "Breath"),
-                ("17-4140 TCX", "All Aboard",    "#5C97CB", "Accent — 5%"),
+                ("—", "Gingerbread",   "#C1A18B", "Anchor"),
+                ("—", "Fresh Cream",   "#F0EBE1", "Primary"),
+                ("—", "Winter Stone",  "#918F8C", "Bridge"),
+                ("—", "Pressed Olive", "#5A5641", "Breath"),
+                ("—", "Mulled Cherry", "#5B3139", "Accent — 5%"),
+            ],
+                        "vessel": [
+                ('Cream speckled stoneware footed compote — the one in the photo',
+                 'Matte off-white, fine dark speckle. The house vessel. Petite 5", Signature 8", Statement 13".'),
+                ('Warm sand matte ceramic low bowl',
+                 'Straight-sided, no foot. Cleaner and more modern; good when the table is busy.'),
+                ('Antique brass or aged bronze footed bowl',
+                 'Statement only. Picks up the toffee; skip if the room has silver hardware.'),
+                ('Avoid',
+                 'Cool grey, stark white or high-gloss — pulls the brown toward muddy.'),
             ],
             "recipe": {
-                "Anemone — white, black centre": {"Petite": 2, "Signature": 3, "Statement": 5, "Bouquet": 4},
-                "Ranunculus — white":            {"Petite": 2, "Signature": 3, "Statement": 4, "Bouquet": 4},
-                "Tweedia — pale blue":           {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 2},
-                "Eryngium — steel blue":         {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 2},
-                "Silver brunia":                 {"Petite": 0, "Signature": 1, "Statement": 2, "Bouquet": 1},
-                "Hellebore — white":             {"Petite": 0, "Signature": 0, "Statement": 1, "Bouquet": 0},
-                "Eucalyptus — baby blue":        {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 2},
-                "Dusty miller":                  {"Petite": 1, "Signature": 1, "Statement": 2, "Bouquet": 1},
+                "Amaryllis — white":        {"Petite": 0, "Signature": 1, "Statement": 2, "Bouquet": 1},
+                "Garden rose — toffee":     {"Petite": 2, "Signature": 2, "Statement": 4, "Bouquet": 3},
+                "Ranunculus — cappuccino":  {"Petite": 2, "Signature": 3, "Statement": 4, "Bouquet": 3},
+                "Lisianthus — cream":       {"Petite": 1, "Signature": 2, "Statement": 2, "Bouquet": 2},
+                "Hellebore — white":        {"Petite": 0, "Signature": 0, "Statement": 1, "Bouquet": 0},
+                "Nigella pods":             {"Petite": 0, "Signature": 1, "Statement": 2, "Bouquet": 1},
+                "Bleached birch branch":    {"Petite": 0, "Signature": 0, "Statement": 1, "Bouquet": 0},
+                "Dusty miller":             {"Petite": 1, "Signature": 1, "Statement": 2, "Bouquet": 1},
             },
         },
         {
@@ -285,7 +298,7 @@ WINTER_2027 = {
             "image": "winter-juniper-smoke.webp",
             "image_bouquet": "winter-bouquet-juniper-smoke.webp",
             "number": "Palette II",
-            "tagline": "Poseidon, burnt olive, paperwhite, egret",
+            "tagline": "Midnight spruce, cedar bough, frosted juniper, paperwhite",
             "style": (
                 "The December palette, and the direct descendant of Fall's Olive Smoke — same "
                 "restraint, colder air. Evergreen does the structural work: berried juniper for the "
@@ -296,11 +309,21 @@ WINTER_2027 = {
                 "architectural; the moment it gains a bow it becomes holiday decor."
             ),
             "palette": [
-                ("19-4033 TCX", "Poseidon",       "#123955", "Anchor"),
-                ("18-0521 TCX", "Burnt Olive",    "#5A5641", "Primary"),
-                ("14-6017 TCX", "Neptune Green",  "#7FBB9E", "Bridge"),
-                ("11-0103 TCX", "Egret",          "#F0EBE1", "Breath"),
-                ("15-1213 TCX", "Candied Ginger", "#C1A18B", "Accent — 10%"),
+                ("—", "Midnight Spruce", "#123955", "Anchor"),
+                ("—", "Cedar Bough",     "#5A5641", "Primary"),
+                ("—", "Frosted Juniper", "#7FBB9E", "Bridge"),
+                ("—", "Paperwhite",      "#F0EBE1", "Breath"),
+                ("—", "Beeswax",         "#C1A18B", "Accent — 10%"),
+            ],
+                        "vessel": [
+                ('Cream speckled stoneware footed compote — the one in the photo',
+                 'The cream keeps the evergreen from going heavy. Petite 5", Signature 8", Statement 13".'),
+                ('Deep forest or pine-glazed low bowl',
+                 'Tonal — disappears into the greens so the amaryllis does the work. Good for a front desk.'),
+                ('Zinc or pewter footed bowl',
+                 'Statement. Grey metal reads cold and quiet with the spruce. The most architectural option.'),
+                ('Avoid',
+                 'Red, gold, holly or printed holiday motif. Festive without being Christmas.'),
             ],
             "recipe": {
                 "Amaryllis — white":        {"Petite": 1, "Signature": 1, "Statement": 2, "Bouquet": 1},
@@ -318,22 +341,31 @@ WINTER_2027 = {
             "image": "winter-garnet-hour.webp",
             "image_bouquet": "winter-bouquet-garnet-hour.webp",
             "number": "Palette III",
-            "tagline": "Red mahogany, festival fuchsia, poseidon",
+            "tagline": "Garnet, velvet plum, ink blue, candlelight",
             "style": (
                 "The evening palette, and the one that carries Valentine's. It shares an anchor with "
-                "Fall's Mahogany Dusk and then goes the other way: the bridge is navy rather than "
-                "toffee, and the accent is a flick of aqua rather than warm pink, which flips the "
-                "whole thing cold. Burgundy amaryllis holds the height, plum anemones carry the mass, "
-                "and the fuchsia is a 10% note — any more and it stops reading as winter. The two or "
-                "three steel-blue eryngium are not decoration; they are what keeps this from looking "
-                "like a Valentine's bouquet from a supermarket. Built to hold a candlelit table."
+                "Fall's Mahogany Dusk then goes the other way: a navy bridge instead of toffee, a "
+                "flick of aqua instead of warm pink. Burgundy amaryllis holds the height, plum "
+                "anemones carry the mass, and the plum-fuchsia is a 10% note — any more and it stops "
+                "reading as winter. The two or three steel-blue eryngium are not decoration; they are "
+                "what keeps this off a supermarket shelf. Built to hold a candlelit table."
             ),
             "palette": [
-                ("19-1521 TCX", "Red Mahogany",     "#5B3139", "Anchor"),
-                ("19-2434 TCX", "Festival Fuchsia", "#9E2469", "Primary"),
-                ("19-4033 TCX", "Poseidon",         "#123955", "Bridge"),
-                ("11-0103 TCX", "Egret",            "#F0EBE1", "Breath"),
-                ("14-4812 TCX", "Aqua Splash",      "#85CED1", "Accent — 5%"),
+                ("—", "Garnet",       "#5B3139", "Anchor"),
+                ("—", "Velvet Plum",  "#9E2469", "Primary"),
+                ("—", "Ink Blue",     "#123955", "Bridge"),
+                ("—", "Candlelight",  "#F0EBE1", "Breath"),
+                ("—", "Iced Thistle", "#85CED1", "Accent — 5%"),
+            ],
+                        "vessel": [
+                ('Cream speckled stoneware footed compote — the one in the photo',
+                 'The cream lifts the burgundy off the table. Petite 5", Signature 8", Statement 13".'),
+                ('Matte black low bowl',
+                 "Disappears in candlelight so the burgundy floats. Strongest Valentine's option."),
+                ('Smoked or amber glass footed bowl',
+                 'Statement. Warms the oxblood. Needs clean water and a stem-by-stem build.'),
+                ('Avoid',
+                 'Clear glass with a visible mechanic, and bright red — reads supermarket.'),
             ],
             "recipe": {
                 "Amaryllis — burgundy":        {"Petite": 1, "Signature": 1, "Statement": 2, "Bouquet": 1},
@@ -344,6 +376,49 @@ WINTER_2027 = {
                 "Hypericum berry — burgundy":  {"Petite": 1, "Signature": 1, "Statement": 2, "Bouquet": 2},
                 "Eryngium — steel blue":       {"Petite": 0, "Signature": 1, "Statement": 1, "Bouquet": 1},
                 "Dusty miller":                {"Petite": 1, "Signature": 1, "Statement": 1, "Bouquet": 1},
+            },
+        },
+        {
+            "name": "Silver Thaw",
+            "image": "winter-silver-thaw.webp",
+            "image_bouquet": "winter-bouquet-silver-thaw.webp",
+            "number": "Palette IV",
+            "tagline": "First thaw, winter sage, silver frost, snow cream",
+            "style": (
+                "The modern one, and the reason this edit exists. Built almost entirely from white "
+                "and silver, with the aqua carried by foliage and texture rather than by any dyed "
+                "bloom — steel-blue eryngium, pale tweedia, silver brunia, baby blue eucalyptus. "
+                "The black centres of the white anemones are doing more work than they look like "
+                "they are: without them the whole thing goes bridal. Build it open and crystalline, "
+                "with air between every stem. Under-fill it. This is the January palette — it should "
+                "look like cold light, not like a holiday."
+            ),
+            "palette": [
+                ("—", "First Thaw",   "#85CED1", "Anchor"),
+                ("—", "Winter Sage",  "#7FBB9E", "Primary"),
+                ("—", "Silver Frost", "#918F8C", "Bridge"),
+                ("—", "Snow Cream",   "#F0EBE1", "Breath"),
+                ("—", "Glacier",      "#5C97CB", "Accent — 5%"),
+            ],
+                        "vessel": [
+                ('Cream speckled stoneware footed compote — the one in the photo',
+                 'Neutral enough to let the blues stay cold. Petite 5", Signature 8", Statement 13".'),
+                ('Pale grey or dove matte ceramic bowl',
+                 'Tonal with the dusty miller and brunia. The quietest option.'),
+                ('Mercury or silvered glass footed bowl',
+                 'Statement. Catches winter light; good for a January event. Handle with a cloth.'),
+                ('Avoid',
+                 'Terracotta, brass or cream-yellow — fights the aqua, dirties the whites.'),
+            ],
+            "recipe": {
+                "Anemone — white, black centre": {"Petite": 2, "Signature": 3, "Statement": 5, "Bouquet": 4},
+                "Ranunculus — white":            {"Petite": 2, "Signature": 3, "Statement": 4, "Bouquet": 4},
+                "Tweedia — pale blue":           {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 2},
+                "Eryngium — steel blue":         {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 2},
+                "Silver brunia":                 {"Petite": 0, "Signature": 1, "Statement": 2, "Bouquet": 1},
+                "Hellebore — white":             {"Petite": 0, "Signature": 0, "Statement": 1, "Bouquet": 0},
+                "Eucalyptus — baby blue":        {"Petite": 1, "Signature": 2, "Statement": 3, "Bouquet": 2},
+                "Dusty miller":                  {"Petite": 1, "Signature": 1, "Statement": 2, "Bouquet": 1},
             },
         },
     ],

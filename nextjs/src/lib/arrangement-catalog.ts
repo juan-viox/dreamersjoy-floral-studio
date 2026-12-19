@@ -27,8 +27,44 @@ const BASE = '/cinematic/assets/images/';
 export const CATALOG: Record<string, Arrangement> = {
   // ═══ THE WINTER EDIT — CENTERPIECES & BOUQUETS (current season) ═══
   // Dec 21, 2026 – Mar 20, 2027. Palettes drawn from the Pantone AW 26/27
-  // report and anchored on Aqua Splash, Colour of the Year 2027. Prices
+  // forecast and the 2027 Colour of the Year; colour names are our own. Prices
   // carry over from The Fall Edit unchanged.
+  'winter-spiced-cream-petite': {
+    id: 'winter-spiced-cream-petite',
+    name: 'Winter Edit — Spiced Cream (Petite Centerpiece)',
+    amount: 9500,
+    description: '4–6" vessel. Toffee garden roses, cappuccino ranunculus, cream lisianthus, dusty miller.',
+    collection: 'The Winter Edit — Centerpieces',
+    size: 'Petite',
+    image: BASE + 'winter-spiced-cream.webp',
+  },
+  'winter-spiced-cream-signature': {
+    id: 'winter-spiced-cream-signature',
+    name: 'Winter Edit — Spiced Cream (Signature Centerpiece)',
+    amount: 15500,
+    description: '7–9" vessel. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, nigella pods, dusty miller.',
+    collection: 'The Winter Edit — Centerpieces',
+    size: 'Signature',
+    image: BASE + 'winter-spiced-cream.webp',
+  },
+  'winter-spiced-cream-statement': {
+    id: 'winter-spiced-cream-statement',
+    name: 'Winter Edit — Spiced Cream (Statement Centerpiece)',
+    amount: 24500,
+    description: '12–16" vessel. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, white hellebore, nigella pods, bleached birch, dusty miller.',
+    collection: 'The Winter Edit — Centerpieces',
+    size: 'Statement',
+    image: BASE + 'winter-spiced-cream.webp',
+  },
+  'winter-spiced-cream-bouquet': {
+    id: 'winter-spiced-cream-bouquet',
+    name: 'Winter Edit — Spiced Cream (Hand-Tied Bouquet)',
+    amount: 11500,
+    description: 'Hand-tied and wrapped in unbleached paper. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, nigella pods.',
+    collection: 'The Winter Edit — Hand-Tied Bouquets',
+    size: 'Hand-Tied',
+    image: BASE + 'winter-bouquet-spiced-cream.webp',
+  },
   'winter-silver-thaw-petite': {
     id: 'winter-silver-thaw-petite',
     name: 'Winter Edit — Silver Thaw (Petite Centerpiece)',

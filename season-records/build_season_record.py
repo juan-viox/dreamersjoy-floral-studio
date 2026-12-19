@@ -74,7 +74,7 @@ CSS = """
          page-break-after:always;background:var(--paper);display:flex;flex-direction:column}
   .sheet:last-child{page-break-after:auto}
 
-  .mast{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:22px;flex:0 0 auto}
+  .mast{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px;flex:0 0 auto}
   .mast img{width:46px;height:46px}
   .mast .who{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:500;line-height:1.7}
   .mast .who b{display:block;color:var(--ink);font-weight:500;letter-spacing:.2em}
@@ -100,7 +100,7 @@ CSS = """
   table{width:100%;border-collapse:collapse;font-size:9.5px}
   th{text-align:left;font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
      font-weight:500;padding:0 6px 7px;border-bottom:1px solid var(--line)}
-  td{padding:5px 6px;border-bottom:1px solid rgba(226,218,206,.5);vertical-align:top}
+  td{padding:2.6px 6px;border-bottom:1px solid rgba(226,218,206,.5);vertical-align:top}
   td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   tr.tot td{border-top:1.5px solid var(--ink);border-bottom:none;font-weight:600;padding-top:7px}
   tr.sub td{border-bottom:none;color:var(--muted)}
@@ -108,14 +108,14 @@ CSS = """
   .zero{color:rgba(51,65,85,.22)}
 
   .sect{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:500;
-        margin:18px 0 9px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+        margin:9px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
 
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 
   .note{font-size:9px;line-height:1.7;color:var(--muted)}
   .note li{margin-bottom:5px;margin-left:13px}
 
-  .foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);
+  .foot{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);
         display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.1em;
         text-transform:uppercase;color:rgba(51,65,85,.4);flex:0 0 auto}
 
@@ -233,6 +233,19 @@ def design_page(season, d, idx):
             <p class="nm">{html.escape(c[1])}</p><p class="role">{html.escape(c[3])}</p></div></div>"""
         for c in d["palette"])
 
+    # vessel block — optional; a short buying list of vessels that suit the design
+    vessel_block = ""
+    if d.get("vessel"):
+        cells = "".join(
+            f"<p style='font-size:7.5px;line-height:1.4;margin:0 0 1.5px'>"
+            f"<span style='font-weight:600;color:var(--ink)'>{html.escape(v[0])}</span>"
+            f"<span style='color:var(--muted)'> — {html.escape(v[1])}</span></p>"
+            for v in d["vessel"])
+        vessel_block = (
+            '\n  <div class="sect">Vessel — what this one sits in</div>\n'
+            "  <div style='margin-bottom:5px'>"
+            f"{cells}</div>\n")
+
     # recipe table
     head = "".join(f"<th class='n'>{s}</th>" for s in sz)
     body = ""
@@ -288,7 +301,7 @@ def design_page(season, d, idx):
 
   <div class="sect">Colour Palette</div>
   <div class="sw-row" style="{cols}">{sw}</div>
-
+{vessel_block}
   <div class="sect">Floral Recipe — stems per arrangement</div>
   <table>
     <tr><th>Stem</th><th class="n">Unit</th>{head}</tr>
