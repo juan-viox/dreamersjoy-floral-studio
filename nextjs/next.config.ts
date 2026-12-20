@@ -19,6 +19,37 @@ const STATIC_MARKETING_PAGES = [
   'terms',
 ];
 
+/**
+ * The real CRM. It lives in its own project (dreamersjoy-crm) and is the
+ * only copy that gets new work — Campaigns, scheduled waves, Leads, Emails.
+ */
+const CRM_ORIGIN = 'https://crm.dreamersjoystudio.com';
+
+/**
+ * Top-level routes belonging to the older CRM copy still sitting in this
+ * project. Everything here is handed to CRM_ORIGIN instead of being served
+ * from this domain. '/portal' is intentionally absent.
+ */
+const CRM_ROUTES = [
+  'dashboard',
+  'login',
+  'signup',
+  'leads',
+  'contacts',
+  'companies',
+  'deals',
+  'products',
+  'invoices',
+  'activities',
+  'tasks',
+  'calendar',
+  'emails',
+  'automations',
+  'reports',
+  'sites',
+  'settings',
+];
+
 const nextConfig: NextConfig = {
   /**
    * Static rewrites: marketing URLs serve the pre-built HTML directly
@@ -53,6 +84,32 @@ const nextConfig: NextConfig = {
       // on an edit whose flowers are months out of date.
       { source: '/mothers-day', destination: '/winter-edit', permanent: true },
       { source: '/fall-edit', destination: '/winter-edit', permanent: true },
+
+      // This project still carries an older copy of the CRM under
+      // src/app/(app) and src/app/(auth). It talks to the same Supabase
+      // database as the real CRM but is built from older code — it has no
+      // Campaigns page, so anyone who logs in here sees a CRM that is
+      // quietly missing features and has no way to know why.
+      //
+      // Redirects run before the filesystem router, so these win over the
+      // pages below them and send every one of those routes to the real
+      // CRM. Temporary (307) on purpose: deleting those directories is the
+      // proper fix, and a 308 would be cached in browsers long after.
+      //
+      // /portal/* is deliberately NOT in this list — that is the separate
+      // client-facing portal and it stays on this domain.
+      ...CRM_ROUTES.flatMap((route) => [
+        {
+          source: `/${route}`,
+          destination: `${CRM_ORIGIN}/${route}`,
+          permanent: false,
+        },
+        {
+          source: `/${route}/:path*`,
+          destination: `${CRM_ORIGIN}/${route}/:path*`,
+          permanent: false,
+        },
+      ]),
     ];
   },
 
