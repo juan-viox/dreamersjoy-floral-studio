@@ -129,8 +129,17 @@ const nextConfig: NextConfig = {
    * do. Wrong for these.
    *
    * So: still cached at the edge, so pages stay fast, but never knowingly
-   * stale for more than a minute past expiry. Images keep the long immutable
-   * cache — a photograph at a given filename really does not change.
+   * stale for more than a minute past expiry.
+   *
+   * Images keep the long immutable cache, but they no longer rely on the
+   * assumption that used to justify it — that a photograph at a given
+   * filename never changes. It does: regrading the palette images in
+   * December 2026 replaced the bytes under every existing URL, and
+   * `immutable` kept month-old copies on the screens of everyone who had
+   * visited since. tools/stamp-image-versions.mjs now appends a hash of each
+   * image's own bytes to every reference to it, so changed bytes mean a
+   * changed URL and the cache is bypassed by construction rather than by
+   * hoping nobody re-exports anything. It runs from `prebuild`.
    */
   async headers() {
     // Cached hard at the CDN, revalidated against ETag, and allowed to serve
@@ -157,6 +166,11 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Cache-Control', value: MUTABLE }],
       },
       {
+        // Safe only because every reference to these files carries a hash of
+        // the file's contents — see the note above and
+        // tools/stamp-image-versions.mjs. Do not add an unstamped image URL
+        // to a page by hand; it will be frozen in people's browsers for a
+        // month the first time it is replaced.
         source: '/cinematic/assets/images/:image*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=2592000, immutable' },

@@ -278,7 +278,7 @@ body[data-page="home"] .nav:not(.scrolled) .nav-hamburger span {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url(assets/images/hero-winter-2027.webp);
+  background-image: url(assets/images/hero-winter-2027.webp?v=6dea1ec6);
   background-size: cover;
   background-position: center 42%;
   transform-origin: center 45%;
@@ -711,7 +711,7 @@ body[data-page="home"] .nav:not(.scrolled) .nav-hamburger span {
   border-radius: 2px;
   overflow: hidden;
   position: relative;
-  background-image: url(assets/images/about-studio.webp); background-size: cover; background-position: center;
+  background-image: url(assets/images/about-studio.webp?v=8dac6649); background-size: cover; background-position: center;
 }
 @media (max-width: 768px) {
   .about-grid { grid-template-columns: 1fr; }
@@ -1514,7 +1514,7 @@ body[data-page="home"] .nav:not(.scrolled) .nav-hamburger span {
   border-radius: 2px;
   overflow: hidden;
   position: relative;
-  background-image: url(assets/images/founder-sarah.webp); background-size: cover; background-position: center top;
+  background-image: url(assets/images/founder-sarah.webp?v=931f5ba5); background-size: cover; background-position: center top;
 }
 .founder-image::after {
   content: 'S';
