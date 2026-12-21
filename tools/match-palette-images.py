@@ -16,31 +16,40 @@ bounded -- each image travels toward the common look and keeps its character.
 
   1. sample the wall band above the arrangement (y 3-12%, full width)
   2. white balance, solved per image so every wall lands on TARGET_RB
-  3. black point, partial (BLACK_STRENGTH)
+  3. shadow lift (SHADOW_LIFT), so nothing bottoms out at true black
   4. contrast curve, solved to TARGET_SD and hard-clamped at CURVE_CLAMP
   5. exposure, solved to TARGET_BG, highlight-protected (soft rolloff, no clip)
 Steps 4 and 5 disturb each other, so they alternate until they settle.
+
+An earlier pass set a true black point for depth. It matched the set, but on
+a light site it read dim and heavy -- the opposite of this brand -- so the
+black point became a shadow lift and TARGET_BG went up to 196. Going further
+(209) blew 3.8% of Citrus Sculptural to pure white, so 196 is the ceiling
+that costs no highlight detail.
+
+TARGET_BG, TARGET_SD and SHADOW_LIFT can be overridden from the environment
+to sweep a look before committing to one.
 No hue remap and no saturation push: the palettes stay the palettes. The
 printed "flowers drift" column is a guard -- it samples the arrangement box,
 so a large number there is worth eyeballing before shipping.
 """
+import os
+
 import numpy as np
 from PIL import Image
 
-TARGET_BG = 163.0    # wall luma, mid-range of what the three already have
-TARGET_SD = 40.0     # contrast
-TARGET_RB = -5.0     # wall R-B: a whisper cool, the same whisper in all three
-EXP_STRENGTH = 0.75  # how far to travel toward TARGET_BG
-BLACK_P = 0.004
-TARGET_BLACK = 13.0
-BLACK_STRENGTH = 0.6
+TARGET_BG = float(os.environ.get('TARGET_BG', 196.0))   # wall luma
+TARGET_SD = float(os.environ.get('TARGET_SD', 36.0))    # contrast
+SHADOW_LIFT = float(os.environ.get('SHADOW_LIFT', 0.055))  # shadows stop short of black
+TARGET_RB = -5.0     # wall R-B: a whisper cool, the same whisper in every frame
+EXP_STRENGTH = 1.0   # how far to travel toward TARGET_BG
 CURVE_CLAMP = 0.36   # hard cap on the contrast curve, either direction
 WB_CLAMP = 1.10      # hard cap on how much cast removal is allowed
 WALL_TINT = 0.036    # linear R/B split that lands the wall on TARGET_RB in sRGB
 
 # All three palettes at all three scales. The shop pages show petite and
 # statement, so grading only the homepage trio would just move the mismatch.
-FILES = [
+FILES = os.environ.get('FILES', '').split() or [
     'winter-%s-%s.webp' % (p, s)
     for p in ('softgarden', 'dustyromantic', 'citrussculptural')
     for s in ('petite', 'signature', 'statement')
@@ -151,12 +160,11 @@ def grade(path, out):
     wb = solve(rb_at, 0.0, WB_CLAMP, TARGET_RB)
     rgb = lin_to_srgb(lin * (1.0 + (full - 1.0) * wb))
 
-    # 3. partial black point
-    blk = np.quantile(luma(rgb), BLACK_P)
-    tb = TARGET_BLACK / 255.0
-    if blk > tb:
-        d = (blk - tb) * BLACK_STRENGTH
-        rgb = np.clip((rgb - d) / (1.0 - d), 0, 1)
+    # 3. shadow lift, not a black point. Setting a true black gave the set
+    #    depth but read as heavy and dim on a light site, which is the
+    #    opposite of what this brand wants, so lift the floor instead: the
+    #    darkest tones stop short of black and the whole frame feels airy.
+    rgb = SHADOW_LIFT + (1.0 - SHADOW_LIFT) * rgb
 
     # 4+5. contrast and exposure disturb each other, so alternate to converge
     k = g = 0.0
