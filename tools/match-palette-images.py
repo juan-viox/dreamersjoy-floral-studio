@@ -9,46 +9,54 @@ The set was rendered at different exposures, wall colours and contrast
 the arrangements read as separate shoots rather than one collection. Re-run
 this on a new season's renders to fold them into the same look.
 
-A full correction over-corrected badly on the first attempt: a wall-sampled
-white balance pushed Dusty Romantic's burgundy to magenta, and an unclamped
-contrast solve crushed Soft Garden's foliage to black. So every move here is
-bounded -- each image travels toward the common look and keeps its character.
+Three things this got wrong before, each fixed here:
+
+  * A wall-sampled white balance at full strength pushed Dusty Romantic's
+    burgundy to magenta, and an unclamped contrast solve crushed Soft
+    Garden's foliage to black. Hence TARGET_RB, CURVE_CLAMP, WB_CLAMP.
+  * A true black point plus a mid-range wall read dim and heavy on a site
+    this light.
+  * Lifting the shadows to fix that was worse: it floated the black floor
+    (Citrus Sculptural's darkest 1% went from 53 to 90, so nothing in frame
+    was dark at all) and the images looked like a dirty lens. That lift was
+    veiling glare, which is the actual optics of a dirty lens.
+
+Brightness and black depth are independent, so the fix is to set both
+explicitly rather than trading one against the other:
 
   1. sample the wall band above the arrangement (y 3-12%, full width)
   2. white balance, solved per image so every wall lands on TARGET_RB
-  3. shadow lift (SHADOW_LIFT), so nothing bottoms out at true black
-  4. contrast curve, solved to TARGET_SD and hard-clamped at CURVE_CLAMP
-  5. exposure, solved to TARGET_BG, highlight-protected (soft rolloff, no clip)
-Steps 4 and 5 disturb each other, so they alternate until they settle.
+  3. contrast curve, solved to TARGET_SD and hard-clamped at CURVE_CLAMP
+  4. levels LAST: one linear map that puts the darkest tones on TARGET_BLACK
+     and the wall on TARGET_BG at the same time
+  5. soft highlight rolloff, so a bright wall never clips flat
 
-An earlier pass set a true black point for depth. It matched the set, but on
-a light site it read dim and heavy -- the opposite of this brand -- so the
-black point became a shadow lift and TARGET_BG went up to 196. Going further
-(209) blew 3.8% of Citrus Sculptural to pure white, so 196 is the ceiling
-that costs no highlight detail.
+Step 4 has to come last. Earlier versions set the black point and then
+applied an exposure gain, which multiplied the floor straight back up.
+Steps 3 and 4 still disturb each other, so they alternate until they settle.
 
-TARGET_BG, TARGET_SD and SHADOW_LIFT can be overridden from the environment
-to sweep a look before committing to one.
 No hue remap and no saturation push: the palettes stay the palettes. The
 printed "flowers drift" column is a guard -- it samples the arrangement box,
 so a large number there is worth eyeballing before shipping.
+
+TARGET_BG, TARGET_SD and TARGET_BLACK can be overridden from the
+environment to sweep a look before committing to one.
 """
 import os
 
 import numpy as np
 from PIL import Image
 
-TARGET_BG = float(os.environ.get('TARGET_BG', 196.0))   # wall luma
-TARGET_SD = float(os.environ.get('TARGET_SD', 36.0))    # contrast
-SHADOW_LIFT = float(os.environ.get('SHADOW_LIFT', 0.055))  # shadows stop short of black
+TARGET_BG = float(os.environ.get('TARGET_BG', 196.0))      # wall luma
+TARGET_SD = float(os.environ.get('TARGET_SD', 44.0))       # contrast
+TARGET_BLACK = float(os.environ.get('TARGET_BLACK', 6.0))  # where BLACK_P lands
+BLACK_P = 0.001      # the darkest 0.1% of pixels define "black"
 TARGET_RB = -5.0     # wall R-B: a whisper cool, the same whisper in every frame
-EXP_STRENGTH = 1.0   # how far to travel toward TARGET_BG
 CURVE_CLAMP = 0.36   # hard cap on the contrast curve, either direction
 WB_CLAMP = 1.10      # hard cap on how much cast removal is allowed
 WALL_TINT = 0.036    # linear R/B split that lands the wall on TARGET_RB in sRGB
+KNEE = 0.88          # highlights above this roll off instead of clipping
 
-# All three palettes at all three scales. The shop pages show petite and
-# statement, so grading only the homepage trio would just move the mismatch.
 FILES = os.environ.get('FILES', '').split() or [
     'winter-%s-%s.webp' % (p, s)
     for p in ('softgarden', 'dustyromantic', 'citrussculptural')
@@ -75,13 +83,16 @@ def scurve(x, k):
     return np.clip(x + k * (x - 0.5) * (1.0 - np.abs(2.0 * x - 1.0)) * 1.6, 0, 1)
 
 
-def soft_gain(x, g):
-    """Multiply, then roll the top off instead of clipping it flat."""
-    y = x * g
-    knee = 0.86
-    hi = y > knee
-    y[hi] = knee + (1.0 - knee) * np.tanh((y[hi] - knee) / (1.0 - knee))
+def rolloff(y):
+    """Compress above KNEE instead of clipping, so a bright wall keeps detail."""
+    hi = y > KNEE
+    y = y.copy()
+    y[hi] = KNEE + (1.0 - KNEE) * np.tanh((y[hi] - KNEE) / (1.0 - KNEE))
     return np.clip(y, 0, 1)
+
+
+def levels(rgb, black_in, scale):
+    return rolloff((rgb - black_in) * scale)
 
 
 def solve(f, lo, hi, target, iters=20):
@@ -91,10 +102,9 @@ def solve(f, lo, hi, target, iters=20):
     wall needs white-balance strength raised to reach the target, a warm one
     needs it lowered. Assuming one direction silently pinned half the set to a
     clamp instead of solving, so work out the orientation from the endpoints.
-    If the target lies outside the range, return the nearer end.
     """
     flo, fhi = f(lo), f(hi)
-    if flo <= fhi:                       # increasing
+    if flo <= fhi:
         if target <= flo:
             return lo
         if target >= fhi:
@@ -105,7 +115,7 @@ def solve(f, lo, hi, target, iters=20):
                 lo = mid
             else:
                 hi = mid
-    else:                                # decreasing
+    else:
         if target >= flo:
             return lo
         if target <= fhi:
@@ -119,17 +129,15 @@ def solve(f, lo, hi, target, iters=20):
     return (lo + hi) / 2.0
 
 
-def flower_hue(rgb, w, h):
-    """Mean hue/sat of the arrangement box, as a guard against palette drift."""
+def flower_box(rgb, w, h):
+    """Mean colour of the saturated pixels in the arrangement, as a drift guard."""
     box = rgb[int(h * 0.10):int(h * 0.62), int(w * 0.28):int(w * 0.72)]
-    mx = box.max(axis=-1)
-    mn = box.min(axis=-1)
+    mx, mn = box.max(axis=-1), box.min(axis=-1)
     sat = np.where(mx > 1e-6, (mx - mn) / np.maximum(mx, 1e-6), 0)
     m = sat > 0.18
     if m.sum() < 100:
-        return 0.0, 0.0
-    px = box[m]
-    return px.mean(axis=0), sat[m].mean()
+        return np.zeros(3), 0.0
+    return box[m].mean(axis=0), sat[m].mean()
 
 
 def grade(path, out):
@@ -139,17 +147,13 @@ def grade(path, out):
     y0, y1 = int(h * 0.03), int(h * 0.12)
     x0, x1 = int(w * 0.02), int(w * 0.98)
 
-    before_rgb, before_sat = flower_hue(a, w, h)
-
+    before_rgb, before_sat = flower_box(a, w, h)
     lin = srgb_to_lin(a)
 
-    # 2. white balance: solve how much of the cast to remove so every image
-    #    lands on the same wall R-B, instead of guessing one strength for all.
+    # 2. white balance. Aim at the wall colour we want, not at plain grey:
+    #    balancing to the wall's own mean can only neutralise, so an image
+    #    already warmer than TARGET_RB would have nowhere to go.
     bg = lin[y0:y1, x0:x1].reshape(-1, 3).mean(axis=0)
-    # Aim at the wall colour we actually want, not at plain gray. Balancing to
-    # the wall's own mean can only ever neutralise, so an image that is already
-    # warmer than TARGET_RB has nowhere to go; aiming at a tinted target lets
-    # the same solve cool a warm wall and warm a cool one.
     full = (bg.mean() * np.array([1.0 - WALL_TINT, 1.0, 1.0 + WALL_TINT])) / bg
 
     def rb_at(s):
@@ -160,41 +164,53 @@ def grade(path, out):
     wb = solve(rb_at, 0.0, WB_CLAMP, TARGET_RB)
     rgb = lin_to_srgb(lin * (1.0 + (full - 1.0) * wb))
 
-    # 3. shadow lift, not a black point. Setting a true black gave the set
-    #    depth but read as heavy and dim on a light site, which is the
-    #    opposite of what this brand wants, so lift the floor instead: the
-    #    darkest tones stop short of black and the whole frame feels airy.
-    rgb = SHADOW_LIFT + (1.0 - SHADOW_LIFT) * rgb
-
-    # 4+5. contrast and exposure disturb each other, so alternate to converge
-    k = g = 0.0
-    cur = rgb
-    for _ in range(3):
-        # One solve over the whole clamp range: stdev rises with k, so the
-        # orientation-aware bisect picks the sign and lands on TARGET_SD.
-        k = solve(lambda t: luma(scurve(rgb, t)).std() * 255,
+    # 3+4. contrast, then levels. Each disturbs the other, so alternate.
+    tb, tw = TARGET_BLACK / 255.0, TARGET_BG / 255.0
+    k, cur = 0.0, rgb
+    for _ in range(4):
+        k = solve(lambda t: luma(fit(scurve(rgb, t), y0, y1, x0, x1, tb, tw)).std() * 255,
                   -CURVE_CLAMP, CURVE_CLAMP, TARGET_SD)
-        c = scurve(rgb, k)
-        g = solve(lambda t: luma(soft_gain(c.copy(), t))[y0:y1, x0:x1].mean() * 255,
-                  0.4, 2.2, TARGET_BG)
-        g = 1.0 + (g - 1.0) * EXP_STRENGTH
-        cur = soft_gain(c.copy(), g)
-    rgb = cur
+        cur = fit(scurve(rgb, k), y0, y1, x0, x1, tb, tw)
 
-    res = Image.fromarray((rgb * 255.0 + 0.5).astype(np.uint8))
+    res = Image.fromarray((cur * 255.0 + 0.5).astype(np.uint8))
     res.save(out, 'WEBP', quality=82, method=6)
 
     chk = np.asarray(Image.open(out).convert('RGB')).astype(np.float64) / 255.0
     bb = chk[y0:y1, x0:x1].reshape(-1, 3).mean(axis=0) * 255
-    af_rgb, af_sat = flower_hue(chk, w, h)
-    drift = np.abs(np.array(af_rgb) - np.array(before_rgb)).max() * 255
-    print('%-40s bg %5.1f  R-B %+5.1f  sd %4.1f  | flowers drift %4.1f  sat %.2f->%.2f  (wb %.2f curve %+.2f gain %.2f)'
-          % (path.split('/')[-1], bb.mean(), bb[0] - bb[2], luma(chk).std() * 255,
-             drift, before_sat, af_sat, wb, k, g))
+    af_rgb, af_sat = flower_box(chk, w, h)
+    gl = luma(chk) * 255
+    print('%-40s bg %5.1f  R-B %+5.1f  sd %4.1f  black %4.1f  clip %.2f%%  | drift %4.1f  sat %.2f->%.2f'
+          % (path.split('/')[-1], bb.mean(), bb[0] - bb[2], gl.std(),
+             np.quantile(gl, BLACK_P),
+             100 * (np.asarray(res) >= 254).all(axis=-1).mean(),
+             np.abs(af_rgb - before_rgb).max() * 255, before_sat, af_sat))
+
+
+def fit(rgb, y0, y1, x0, x1, tb, tw):
+    """Put the darkest tones on tb and the wall on tw.
+
+    Doing this as one linear stretch blew 5.9% of Citrus Sculptural to white:
+    its wall is dim but it has a sunlit patch, so pulling the wall up to 196
+    while pushing black down to 6 meant a 2.2x expansion that drove the
+    highlights off the end. So lift the wall with a gamma first -- gamma
+    fixes 0 and 1, so it brightens midtones and can never clip -- and leave
+    the linear step only the small job of setting the exact endpoints.
+    """
+    rgb = np.clip(rgb, 0.0, 1.0)
+    wall = float(np.clip(luma(rgb)[y0:y1, x0:x1].mean(), 1e-4, 0.999))
+    rgb = rgb ** (np.log(tw) / np.log(wall))    # wall -> tw, white stays white
+
+    l = luma(rgb)
+    blk = float(np.quantile(l, BLACK_P))
+    wall = float(l[y0:y1, x0:x1].mean())
+    if wall - blk < 1e-6:
+        return rgb
+    s = (tw - tb) / (wall - blk)                # now very close to 1
+    return levels(rgb, blk - tb / s, s)
 
 
 if __name__ == '__main__':
-    import sys, os
+    import sys
     src, dst = sys.argv[1], sys.argv[2]
     for f in FILES:
         grade(os.path.join(src, f), os.path.join(dst, f))
