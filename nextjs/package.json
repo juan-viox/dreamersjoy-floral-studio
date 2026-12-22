@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node tools/stamp-image-versions.mjs",
+    "prebuild": "node tools/add-analytics-script.mjs && node tools/stamp-image-versions.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
