@@ -952,7 +952,9 @@
         btn.setAttribute('role', 'radio');
         btn.setAttribute('aria-checked', 'false');
         btn.setAttribute('data-size-id', s.id);
-        btn.innerHTML = '<span class="size-label">' + s.label + '</span><span class="size-price">' + s.price + '</span>';
+        btn.innerHTML = '<span class="size-label">' + s.label + '</span>' +
+          (s.dim ? '<span class="size-dim">' + s.dim + '</span>' : '') +
+          '<span class="size-price">' + s.price + '</span>';
         btn.addEventListener('click', function() {
           lbSizeList.querySelectorAll('.shop-lightbox__size-option').forEach(function(o) {
             o.classList.remove('is-selected');
@@ -961,7 +963,7 @@
           btn.classList.add('is-selected');
           btn.setAttribute('aria-checked', 'true');
           lbSelectedId = s.id;
-          lbSizeSummary = s.label + ' selected \u2014 ' + s.price;
+          lbSizeSummary = s.label + ' selected \u2014 ' + s.price + (s.dim ? ' \u00b7 ' + s.dim : '');
           refreshCta();
         });
         lbSizeList.appendChild(btn);
@@ -1153,7 +1155,9 @@
         btn.setAttribute('role', 'radio');
         btn.setAttribute('aria-checked', 'false');
         btn.setAttribute('data-size-id', s.id);
-        btn.innerHTML = '<span class="size-label">' + s.label + '</span><span class="size-price">' + s.price + '</span>';
+        btn.innerHTML = '<span class="size-label">' + s.label + '</span>' +
+          (s.dim ? '<span class="size-dim">' + s.dim + '</span>' : '') +
+          '<span class="size-price">' + s.price + '</span>';
         btn.addEventListener('click', function() {
           // Deselect siblings
           mdQvSizeList.querySelectorAll('.md-quickview__size-option').forEach(function(o) {
@@ -1167,7 +1171,7 @@
           mdQvCta.disabled = !(mdQvCardSelect && mdQvCardSelect.value);
           mdQvHint.textContent = (mdQvCardSelect && !mdQvCardSelect.value)
             ? 'Choose a card to continue'
-            : s.label + ' selected \u2014 ' + s.price;
+            : s.label + ' selected \u2014 ' + s.price + (s.dim ? ' \u00b7 ' + s.dim : '');
         });
         mdQvSizeList.appendChild(btn);
       });

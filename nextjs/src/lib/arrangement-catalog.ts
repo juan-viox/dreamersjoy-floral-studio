@@ -7,7 +7,24 @@
  * Prices here are the FINAL checkout price — the "+" suffixes shown on the
  * marketing pages (e.g. "$85+") are dropped to a fixed base price.
  *
- * To change a price: edit here (single source of truth).
+ * To change a price: edit here (single source of truth). The marketing HTML
+ * only DISPLAYS prices -- it does not charge them. Change both, or the site
+ * will quote one number and Stripe will take another.
+ *
+ * SETTING A PRICE, THE RULE:
+ *
+ *     (flower cost x 3) + (vessel cost x 2)
+ *
+ * Never below 3x what the stems cost. That multiple is not greed, it is what
+ * covers the hours, the van, the stems that arrive broken and the ones that
+ * open too early.
+ *
+ * AND BEFORE ANY SEASON THAT MATTERS TO WEDDINGS OR GIFTING, RE-COST IT.
+ * Christmas, Valentine's, Mother's Day and the May-to-October wedding months
+ * all lift wholesale sharply -- December alone runs 15-25% over base, and
+ * Valentine's week can be worse. Garden roses, amaryllis, ranunculus, anemone
+ * and peony move the most. A price set in a quiet month quietly loses money
+ * in a busy one. Buy first, price second.
  */
 
 export interface Arrangement {
@@ -32,8 +49,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-spiced-cream-petite': {
     id: 'winter-spiced-cream-petite',
     name: 'Winter Edit — Spiced Cream (Petite Centerpiece)',
-    amount: 9500,
-    description: '4–6" vessel. Toffee garden roses, cappuccino ranunculus, cream lisianthus, dusty miller.',
+    amount: 15500,
+    description: '6" vessel, about 12" across finished. Toffee garden roses, cappuccino ranunculus, cream lisianthus, dusty miller.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Petite',
     image: BASE + 'winter-spiced-cream.webp',
@@ -41,8 +58,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-spiced-cream-signature': {
     id: 'winter-spiced-cream-signature',
     name: 'Winter Edit — Spiced Cream (Signature Centerpiece)',
-    amount: 15500,
-    description: '7–9" vessel. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, nigella pods, dusty miller.',
+    amount: 34500,
+    description: '10" vessel, about 18" across finished. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, nigella pods, dusty miller.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Signature',
     image: BASE + 'winter-spiced-cream.webp',
@@ -50,8 +67,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-spiced-cream-statement': {
     id: 'winter-spiced-cream-statement',
     name: 'Winter Edit — Spiced Cream (Statement Centerpiece)',
-    amount: 24500,
-    description: '12–16" vessel. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, white hellebore, nigella pods, bleached birch, dusty miller.',
+    amount: 57500,
+    description: '14" vessel, about 26" across finished. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, white hellebore, nigella pods, bleached birch, dusty miller.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Statement',
     image: BASE + 'winter-spiced-cream.webp',
@@ -59,7 +76,7 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-spiced-cream-bouquet': {
     id: 'winter-spiced-cream-bouquet',
     name: 'Winter Edit — Spiced Cream (Hand-Tied Bouquet)',
-    amount: 11500,
+    amount: 19500,
     description: 'Hand-tied and wrapped in unbleached paper. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, nigella pods.',
     collection: 'The Winter Edit — Hand-Tied Bouquets',
     size: 'Hand-Tied',
@@ -68,8 +85,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-silver-thaw-petite': {
     id: 'winter-silver-thaw-petite',
     name: 'Winter Edit — Silver Thaw (Petite Centerpiece)',
-    amount: 9500,
-    description: '4–6" vessel. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, baby blue eucalyptus, dusty miller.',
+    amount: 15500,
+    description: '6" vessel, about 12" across finished. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, baby blue eucalyptus, dusty miller.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Petite',
     image: BASE + 'winter-silver-thaw.webp',
@@ -77,8 +94,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-silver-thaw-signature': {
     id: 'winter-silver-thaw-signature',
     name: 'Winter Edit — Silver Thaw (Signature Centerpiece)',
-    amount: 15500,
-    description: '7–9" vessel. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, silver brunia, baby blue eucalyptus.',
+    amount: 34500,
+    description: '10" vessel, about 18" across finished. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, silver brunia, baby blue eucalyptus.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Signature',
     image: BASE + 'winter-silver-thaw.webp',
@@ -86,8 +103,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-silver-thaw-statement': {
     id: 'winter-silver-thaw-statement',
     name: 'Winter Edit — Silver Thaw (Statement Centerpiece)',
-    amount: 24500,
-    description: '12–16" vessel. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, silver brunia, white hellebore, baby blue eucalyptus.',
+    amount: 57500,
+    description: '14" vessel, about 26" across finished. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, silver brunia, white hellebore, baby blue eucalyptus.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Statement',
     image: BASE + 'winter-silver-thaw.webp',
@@ -95,7 +112,7 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-silver-thaw-bouquet': {
     id: 'winter-silver-thaw-bouquet',
     name: 'Winter Edit — Silver Thaw (Hand-Tied Bouquet)',
-    amount: 11500,
+    amount: 19500,
     description: 'Hand-tied and wrapped in unbleached paper. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, silver brunia.',
     collection: 'The Winter Edit — Hand-Tied Bouquets',
     size: 'Hand-Tied',
@@ -104,8 +121,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-juniper-smoke-petite': {
     id: 'winter-juniper-smoke-petite',
     name: 'Winter Edit — Juniper Smoke (Petite Centerpiece)',
-    amount: 9500,
-    description: '4–6" vessel. White amaryllis, paperwhite narcissus, cream lisianthus, berried juniper, cedar.',
+    amount: 15500,
+    description: '6" vessel, about 12" across finished. White amaryllis, paperwhite narcissus, cream lisianthus, berried juniper, cedar.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Petite',
     image: BASE + 'winter-juniper-smoke.webp',
@@ -113,8 +130,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-juniper-smoke-signature': {
     id: 'winter-juniper-smoke-signature',
     name: 'Winter Edit — Juniper Smoke (Signature Centerpiece)',
-    amount: 15500,
-    description: '7–9" vessel. White amaryllis, paperwhite narcissus, white hellebore, cream lisianthus, berried juniper, cedar, blue spruce.',
+    amount: 34500,
+    description: '10" vessel, about 18" across finished. White amaryllis, paperwhite narcissus, white hellebore, cream lisianthus, berried juniper, cedar, blue spruce.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Signature',
     image: BASE + 'winter-juniper-smoke.webp',
@@ -122,8 +139,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-juniper-smoke-statement': {
     id: 'winter-juniper-smoke-statement',
     name: 'Winter Edit — Juniper Smoke (Statement Centerpiece)',
-    amount: 24500,
-    description: '12–16" vessel. Two white amaryllis, paperwhite narcissus, white hellebore, cream lisianthus, berried juniper, cedar, blue spruce.',
+    amount: 57500,
+    description: '14" vessel, about 26" across finished. Two white amaryllis, paperwhite narcissus, white hellebore, cream lisianthus, berried juniper, cedar, blue spruce.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Statement',
     image: BASE + 'winter-juniper-smoke.webp',
@@ -131,7 +148,7 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-juniper-smoke-bouquet': {
     id: 'winter-juniper-smoke-bouquet',
     name: 'Winter Edit — Juniper Smoke (Hand-Tied Bouquet)',
-    amount: 11500,
+    amount: 19500,
     description: 'Hand-tied and wrapped in unbleached paper. White amaryllis, paperwhite narcissus, white hellebore, berried juniper, cedar.',
     collection: 'The Winter Edit — Hand-Tied Bouquets',
     size: 'Hand-Tied',
@@ -140,8 +157,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-garnet-hour-petite': {
     id: 'winter-garnet-hour-petite',
     name: 'Winter Edit — Garnet Hour (Petite Centerpiece)',
-    amount: 9500,
-    description: '4–6" vessel. Burgundy amaryllis, plum anemone, oxblood ranunculus, burgundy hypericum, dusty miller.',
+    amount: 15500,
+    description: '6" vessel, about 12" across finished. Burgundy amaryllis, plum anemone, oxblood ranunculus, burgundy hypericum, dusty miller.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Petite',
     image: BASE + 'winter-garnet-hour.webp',
@@ -149,8 +166,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-garnet-hour-signature': {
     id: 'winter-garnet-hour-signature',
     name: 'Winter Edit — Garnet Hour (Signature Centerpiece)',
-    amount: 15500,
-    description: '7–9" vessel. Burgundy amaryllis, plum anemone, oxblood ranunculus, black-plum hellebore, burgundy hypericum, steel-blue eryngium.',
+    amount: 34500,
+    description: '10" vessel, about 18" across finished. Burgundy amaryllis, plum anemone, oxblood ranunculus, black-plum hellebore, burgundy hypericum, steel-blue eryngium.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Signature',
     image: BASE + 'winter-garnet-hour.webp',
@@ -158,8 +175,8 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-garnet-hour-statement': {
     id: 'winter-garnet-hour-statement',
     name: 'Winter Edit — Garnet Hour (Statement Centerpiece)',
-    amount: 24500,
-    description: '12–16" vessel. Two burgundy amaryllis, plum anemone, oxblood ranunculus, black-plum hellebore, burgundy garden rose, steel-blue eryngium.',
+    amount: 57500,
+    description: '14" vessel, about 26" across finished. Two burgundy amaryllis, plum anemone, oxblood ranunculus, black-plum hellebore, burgundy garden rose, steel-blue eryngium.',
     collection: 'The Winter Edit — Centerpieces',
     size: 'Statement',
     image: BASE + 'winter-garnet-hour.webp',
@@ -167,7 +184,7 @@ export const CATALOG: Record<string, Arrangement> = {
   'winter-garnet-hour-bouquet': {
     id: 'winter-garnet-hour-bouquet',
     name: 'Winter Edit — Garnet Hour (Hand-Tied Bouquet)',
-    amount: 11500,
+    amount: 19500,
     description: 'Hand-tied and wrapped in unbleached paper. Burgundy amaryllis, plum anemone, oxblood ranunculus, black-plum hellebore, burgundy hypericum.',
     collection: 'The Winter Edit — Hand-Tied Bouquets',
     size: 'Hand-Tied',

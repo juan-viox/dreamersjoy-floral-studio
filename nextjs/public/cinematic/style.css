@@ -2708,6 +2708,14 @@ body[data-page="home"] .nav:not(.scrolled) .nav-links a.is-active::after {
   font-weight: 400;
   margin-bottom: 2px;
 }
+.shop-lightbox__size-option .size-dim {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  opacity: 0.6;
+  margin-bottom: 3px;
+}
 .shop-lightbox__size-option .size-price {
   font-family: var(--font-body);
   font-size: 13px;
@@ -3401,6 +3409,14 @@ footer p[style*="font-family"] { color: var(--bg) !important; }
   font-size: 18px;
   font-weight: 400;
   margin-bottom: 2px;
+}
+.md-quickview__size-option .size-dim {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  opacity: 0.6;
+  margin-bottom: 3px;
 }
 .md-quickview__size-option .size-price {
   font-family: var(--font-body);
