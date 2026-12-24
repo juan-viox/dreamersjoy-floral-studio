@@ -47,9 +47,9 @@ export default function DeliveryPage() {
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 400, marginBottom: 24, color: '#334155' }}>Delivery Options</h2>
           <div style={{ display: 'grid', gap: 0, borderTop: '1px solid rgba(201,184,168,0.3)' }}>
             {[
-              { zone: 'Local Delivery (0–10 miles)', price: 'Complimentary on orders over $125', note: '$18 for orders below minimum' },
-              { zone: 'Extended Delivery (10–20 miles)', price: '$28–$35', note: '' },
-              { zone: 'Signature Delivery (20–30 miles)', price: '$45–$65', note: 'Minimum order of $125 applies' },
+              { zone: 'Local Delivery (0–9 miles)', price: '$12', note: 'Wyckoff and the Bergen County inner ring' },
+              { zone: 'Nearby Delivery (10–15 miles)', price: '$18', note: 'The run east toward the river — Englewood, Fort Lee, the Palisades' },
+              { zone: 'Extended Delivery (15+ miles)', price: '$55', note: 'Newark, Jersey City, Hoboken, Manhattan' },
               { zone: 'Concierge Delivery (30+ miles)', price: 'Available upon request', note: 'Please contact us to arrange a private courier service' },
             ].map((item, i) => (
               <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, padding: '20px 0', borderBottom: '1px solid rgba(201,184,168,0.15)', alignItems: 'start' }}>

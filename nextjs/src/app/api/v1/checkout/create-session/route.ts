@@ -15,11 +15,7 @@
 
 import { NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
-import {
-  getArrangement,
-  SHIPPING_OPTIONS,
-  LOCAL_FREE_SHIPPING_THRESHOLD,
-} from '@/lib/arrangement-catalog';
+import { getArrangement, SHIPPING_OPTIONS } from '@/lib/arrangement-catalog';
 import { getOccasionCard } from '@/lib/occasion-cards';
 import {
   processingFeeCents,
@@ -95,12 +91,9 @@ export async function POST(request: Request) {
       : SHIPPING_OPTIONS;
 
     const shippingOptions = offered.map((opt) => {
-      // Local is complimentary outright now, so the old free-over-$125 rule
-      // has nothing left to do; the threshold is 0 and every order clears it.
-      const amount =
-        opt.id === 'local' && subtotalCents >= LOCAL_FREE_SHIPPING_THRESHOLD
-          ? 0
-          : opt.amount;
+      // Every delivery is charged at its zone's rate. There is no waiver: a
+      // round trip costs the studio the same whatever the order is worth.
+      const amount = opt.amount;
       return {
         shipping_rate_data: {
           type: 'fixed_amount' as const,

@@ -499,20 +499,23 @@ export function getArrangement(id: string): Arrangement | null {
 }
 
 /**
- * Mileage-based shipping options aligned with /delivery page:
- *   Local (0–10 mi):    $18 (free over $125 subtotal — enforced at session level)
- *   Extended (10–20 mi): $32
- *   Signature (20–30 mi): $55
- *   Concierge (30+ mi):  contact us (not offered in self-serve checkout)
+ * Mileage-based shipping options. The /delivery page lists these same three
+ * bands and must be kept in step with them:
+ *   Local (0–9 mi):     $12
+ *   Nearby (10–15 mi):  $18
+ *   Extended (15+ mi):  $55
+ *   Concierge (30+ mi): contact us (not offered in self-serve checkout)
+ *
+ * Delivery is always charged. There is no free band and no threshold that
+ * waives one: a delivery costs the studio a round trip and somebody's time
+ * whatever the order is worth, so the customer pays for it.
  */
 export const SHIPPING_OPTIONS = [
   {
     id: 'local',
     label: 'Local Delivery (0–9 miles)',
-    amount: 1200, // $12 — waived on orders over $125
-    detail:
-      'Within about 9 miles of the studio. Bergen County inner ring. ' +
-      'Complimentary on orders over $125.',
+    amount: 1200, // $12
+    detail: 'Within about 9 miles of the studio. Bergen County inner ring.',
   },
   {
     id: 'nearby',
@@ -529,12 +532,3 @@ export const SHIPPING_OPTIONS = [
     detail: 'Beyond 15 miles. Newark, Jersey City, Hoboken, Manhattan.',
   },
 ];
-
-/**
- * Local delivery is waived above this, charged below it.
- *
- * Briefly made complimentary outright, which meant a $75 bouquet bought a
- * round trip for nothing. The threshold is the thing that stops a small
- * order costing the studio money to deliver, so it stays.
- */
-export const LOCAL_FREE_SHIPPING_THRESHOLD = 12500; // $125
