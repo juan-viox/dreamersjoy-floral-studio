@@ -122,6 +122,7 @@ body[data-page="home"] .nav:not(.scrolled) {
   align-items: center;
   justify-content: space-between;
 }
+.nav-logo { flex-shrink: 0; }
 .nav-logo img { height: 150px; width: 150px; transition: transform 0.3s var(--ease-out), filter 0.4s var(--ease-smooth); }
 .nav-logo:hover img { transform: scale(1.05); }
 /* Logo: dark on stone bg (default). White only on the home hero while
@@ -1875,10 +1876,12 @@ body[data-page="home"] .nav:not(.scrolled) .nav-hamburger span {
 }
 .footer-bottom .footer-social a:hover { color: var(--light); }
 @media (max-width: 768px) {
-  .footer-main { grid-template-columns: 1fr 1fr; gap: 32px; }
+  /* !important: the pages set these columns inline, which otherwise wins and
+     pushes the last column off the side of a phone. */
+  .footer-main { grid-template-columns: 1fr 1fr !important; gap: 32px; }
 }
 @media (max-width: 480px) {
-  .footer-main { grid-template-columns: 1fr; }
+  .footer-main { grid-template-columns: 1fr !important; }
   .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
 }
 
@@ -3723,3 +3726,51 @@ footer p[style*="font-family"] { color: var(--bg) !important; }
   border-top: 1px solid rgba(201, 184, 168, 0.35);
 }
 .shop-lightbox__terms a { color: var(--accent1); text-decoration: underline; }
+
+/* ═══ The Valentine Edit ═══ */
+/* A tenth menu item for four weeks: close the gaps up so it fits beside the
+   logo, and hand over to the menu button before it stops fitting. */
+.nav-links.has-valentine { gap: clamp(13px, 1.45vw, 18px); }
+@media (max-width: 1180px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-mobile { display: flex; }
+}
+.ve-band-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1080px;
+  margin: 0 auto 36px;
+  padding: 0 clamp(20px, 3vw, 40px);
+}
+.shop-lightbox__slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.shop-lightbox__slots button {
+  padding: 12px 10px;
+  text-align: center;
+  font-family: var(--font-body);
+  color: var(--primary);
+  background: #fff;
+  border: 1px solid rgba(201, 184, 168, 0.7);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.shop-lightbox__slots button:hover { border-color: var(--accent1); }
+.shop-lightbox__slots button.is-selected {
+  border-color: var(--primary);
+  background: rgba(139, 115, 85, 0.07);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.shop-lightbox__slots span { display: block; font-size: 14px; }
+.shop-lightbox__slots small { display: block; margin-top: 3px; font-size: 13px; color: rgba(51, 65, 85, 0.7); }
+
+/* With the menu open on the home page the header sits on a pale sheet, not on
+   the hero, so its white logo and close button have to go dark to be seen. */
+body[data-page="home"]:has(.nav-mobile.open) .nav:not(.scrolled) .nav-logo img { filter: none; }
+body[data-page="home"]:has(.nav-mobile.open) .nav:not(.scrolled) .nav-hamburger span { background: var(--primary); }

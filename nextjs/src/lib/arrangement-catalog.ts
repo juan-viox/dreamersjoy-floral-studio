@@ -42,6 +42,92 @@ export interface Arrangement {
 const BASE = '/cinematic/assets/images/';
 
 export const CATALOG: Record<string, Arrangement> = {
+  // ═══ THE VALENTINE EDIT ═══
+  // Ordered Jan 11 to Feb 8, 2027, delivered Feb 13 and 14. One price per size,
+  // whatever the palette. The rules that make these different from every other
+  // order (dates, windows, flat delivery, its own cards) are in ./valentine.
+  'valentine-paper-heart-petite': {
+    id: 'valentine-paper-heart-petite',
+    name: 'The Valentine Edit — Paper Heart (Petite)',
+    amount: 20000,
+    description: '5¾" glazed ceramic footed bowl, about 12" across finished. Quicksand garden roses, cream ranunculus, white sweet pea, dark and pale hellebore, nigella pods, dusty miller.',
+    collection: 'The Valentine Edit',
+    size: 'Petite',
+    image: BASE + 'valentine-paper-heart.webp',
+  },
+  'valentine-paper-heart-bouquet': {
+    id: 'valentine-paper-heart-bouquet',
+    name: 'The Valentine Edit — Paper Heart (Bouquet)',
+    amount: 22500,
+    description: 'Hand-tied, wrapped in tissue with an ivory satin ribbon, about 14" across. Quicksand garden roses, cream ranunculus, white sweet pea, dark and pale hellebore, nigella pods, dusty miller.',
+    collection: 'The Valentine Edit',
+    size: 'Bouquet',
+    image: BASE + 'valentine-paper-heart.webp',
+  },
+  'valentine-paper-heart-signature': {
+    id: 'valentine-paper-heart-signature',
+    name: 'The Valentine Edit — Paper Heart (Signature)',
+    amount: 45000,
+    description: '9¾" white porcelain pedestal bowl, about 18" across finished. Quicksand garden roses, cream ranunculus, white sweet pea, dark and pale hellebore, nigella pods, dusty miller.',
+    collection: 'The Valentine Edit',
+    size: 'Signature',
+    image: BASE + 'valentine-paper-heart.webp',
+  },
+  'valentine-velvet-hour-petite': {
+    id: 'valentine-velvet-hour-petite',
+    name: 'The Valentine Edit — Velvet Hour (Petite)',
+    amount: 20000,
+    description: "5¾\" glazed ceramic footed bowl, about 12\" across finished. Mayra's Rouge garden roses, burgundy ranunculus, cream amaryllis, white anemone, hellebore, cream lisianthus, plum stock, powder blue tweedia.",
+    collection: 'The Valentine Edit',
+    size: 'Petite',
+    image: BASE + 'valentine-velvet-hour.webp',
+  },
+  'valentine-velvet-hour-bouquet': {
+    id: 'valentine-velvet-hour-bouquet',
+    name: 'The Valentine Edit — Velvet Hour (Bouquet)',
+    amount: 22500,
+    description: "Hand-tied, wrapped in tissue with an ivory satin ribbon, about 14\" across. Mayra's Rouge garden roses, burgundy ranunculus, cream amaryllis, white anemone, hellebore, cream lisianthus, plum stock, powder blue tweedia.",
+    collection: 'The Valentine Edit',
+    size: 'Bouquet',
+    image: BASE + 'valentine-velvet-hour.webp',
+  },
+  'valentine-velvet-hour-signature': {
+    id: 'valentine-velvet-hour-signature',
+    name: 'The Valentine Edit — Velvet Hour (Signature)',
+    amount: 45000,
+    description: "9¾\" white porcelain pedestal bowl, about 18\" across finished. Mayra's Rouge garden roses, burgundy ranunculus, cream amaryllis, white anemone, hellebore, cream lisianthus, plum stock, powder blue tweedia.",
+    collection: 'The Valentine Edit',
+    size: 'Signature',
+    image: BASE + 'valentine-velvet-hour.webp',
+  },
+  'valentine-red-thread-petite': {
+    id: 'valentine-red-thread-petite',
+    name: 'The Valentine Edit — Red Thread (Petite)',
+    amount: 20000,
+    description: "5¾\" glazed ceramic footed bowl, about 12\" across finished. Mayra's Rouge and Quicksand garden roses, garnet to blush ranunculus, white anemone, sweet pea, green-streaked parrot tulips, white lisianthus.",
+    collection: 'The Valentine Edit',
+    size: 'Petite',
+    image: BASE + 'valentine-red-thread.webp',
+  },
+  'valentine-red-thread-bouquet': {
+    id: 'valentine-red-thread-bouquet',
+    name: 'The Valentine Edit — Red Thread (Bouquet)',
+    amount: 22500,
+    description: "Hand-tied, wrapped in tissue with an ivory satin ribbon, about 14\" across. Mayra's Rouge and Quicksand garden roses, garnet to blush ranunculus, white anemone, sweet pea, green-streaked parrot tulips, white lisianthus.",
+    collection: 'The Valentine Edit',
+    size: 'Bouquet',
+    image: BASE + 'valentine-red-thread.webp',
+  },
+  'valentine-red-thread-signature': {
+    id: 'valentine-red-thread-signature',
+    name: 'The Valentine Edit — Red Thread (Signature)',
+    amount: 45000,
+    description: "9¾\" white porcelain pedestal bowl, about 18\" across finished. Mayra's Rouge and Quicksand garden roses, garnet to blush ranunculus, white anemone, sweet pea, green-streaked parrot tulips, white lisianthus.",
+    collection: 'The Valentine Edit',
+    size: 'Signature',
+    image: BASE + 'valentine-red-thread.webp',
+  },
+
   // ═══ THE WINTER EDIT — CENTERPIECES & BOUQUETS (current season) ═══
   // Dec 21, 2026 – Mar 20, 2027. Palettes drawn from the Pantone AW 26/27
   // forecast and the 2027 Colour of the Year; colour names are our own. Prices

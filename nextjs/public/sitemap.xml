@@ -32,6 +32,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://dreamersjoystudio.com/valentine-edit</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://dreamersjoystudio.com/cinematic/assets/images/valentine-velvet-hour.webp</image:loc>
+      <image:caption>The Valentine Edit: Paper Heart, Velvet Hour, Red Thread</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://dreamersjoystudio.com/subscriptions</loc>
     <lastmod>2026-04-27</lastmod>
     <changefreq>monthly</changefreq>

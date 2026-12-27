@@ -194,7 +194,11 @@ async function handleCheckoutComplete(session: Stripe.Checkout.Session) {
       : metadata.card_message
         ? `Card message: "${metadata.card_message}"`
         : '',
-    customFields.delivery_date ? `Requested delivery: ${customFields.delivery_date}` : '',
+    // The Valentine Edit's window is picked on the site, so it arrives in the
+    // metadata rather than as something typed into Stripe.
+    customFields.delivery_date || metadata.delivery_date
+      ? `Requested delivery: ${customFields.delivery_date || metadata.delivery_date}`
+      : '',
     phone ? `Phone: ${phone}` : '',
   ]
     .filter(Boolean)
