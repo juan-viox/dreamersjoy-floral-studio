@@ -958,6 +958,36 @@
     var lbInquire = document.getElementById('shopLightboxInquire');
     var lastTrigger = null;
     var lbSelectedId = null;
+
+    // Name and description: under the picture on a computer, at the head of
+    // the form on a phone.
+    var lbSheet = lightbox.querySelector('.shop-lightbox__card');
+    var lbBody = lightbox.querySelector('.shop-lightbox__body');
+    var lbWords = document.createElement('div');
+    lbWords.className = 'shop-lightbox__words';
+    [lbCollection, lbTitle, lbDesc].forEach(function (el) { lbWords.appendChild(el); });
+    var lbNarrow = window.matchMedia('(max-width: 760px)');
+    function placeWords() {
+      if (lbNarrow.matches) lbBody.insertBefore(lbWords, lbBody.firstChild);
+      else lbImg.parentNode.appendChild(lbWords);
+    }
+    placeWords();
+    if (lbNarrow.addEventListener) lbNarrow.addEventListener('change', placeWords);
+
+    // Show each picture whole, whatever its proportions.
+    function showPicture(src) {
+      lbImg.style.backgroundImage = 'url("' + src + '")';
+      var probe = new Image();
+      function fit() {
+        if (!probe.naturalWidth || lbImg.getAttribute('data-src') !== src) return;
+        lbImg.style.setProperty('--shot', probe.naturalWidth + ' / ' + probe.naturalHeight);
+        lbSheet.style.setProperty('--shot-col', probe.naturalWidth / probe.naturalHeight > 1.2 ? '1.12fr' : '0.86fr');
+      }
+      lbImg.setAttribute('data-src', src);
+      probe.onload = fit;
+      probe.src = src;
+      if (probe.complete) fit();
+    }
     var lbPicker = djAttachCardPicker(lbCta.parentNode, 'shopLightbox');
     var lbCardSelect = lbPicker.select;
     var lbMessage = lbPicker.message;
@@ -1053,7 +1083,7 @@
       if (lbZip) lbZip.value = '';
       if (lbZipNote && !djIsValentine) lbZipNote.textContent = 'So we can show you the right delivery price.';
       if (lbSlotList) selectSlot(null);
-      lbImg.style.backgroundImage = 'url("' + card.getAttribute('data-image') + '")';
+      showPicture(card.getAttribute('data-image'));
       lbCollection.textContent = card.getAttribute('data-collection') || '';
       // Display the palette/collection name as the modal title (size choices below)
       var name = card.getAttribute('data-name') || '';
@@ -1113,6 +1143,7 @@
       lightbox.classList.add('is-open');
       lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      [lbSheet, lbBody, lbImg.parentNode].forEach(function (el) { el.scrollTop = 0; });
     }
     function closeLightbox() {
       lightbox.classList.remove('is-open');

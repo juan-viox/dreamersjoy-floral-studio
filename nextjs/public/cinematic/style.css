@@ -872,7 +872,8 @@ body[data-page="home"] .nav:not(.scrolled) .nav-hamburger span {
   box-shadow: 0 16px 48px rgba(139,115,85,0.08);
 }
 .palette-card-img {
-  aspect-ratio: 3.8/3;
+  /* 4/3 is the shape the pictures are made in, so nothing is trimmed. */
+  aspect-ratio: 4/3;
   background-size: cover;
   background-position: center;
 }
@@ -946,7 +947,8 @@ body[data-page="home"] .nav:not(.scrolled) .nav-hamburger span {
   box-shadow: 0 12px 40px rgba(139,115,85,0.08);
 }
 .bouquet-img {
-  aspect-ratio: 3.8/3;
+  /* 4/3 is the shape the pictures are made in, so nothing is trimmed. */
+  aspect-ratio: 4/3;
   background-size: cover;
   background-position: center;
   border-radius: 3px 3px 0 0;
@@ -2570,10 +2572,11 @@ body[data-page="home"] .nav:not(.scrolled) .nav-links a.is-active::after {
 .shop-lightbox__card {
   position: relative;
   background: var(--light);
-  width: min(980px, calc(100vw - 32px));
+  width: min(1100px, calc(100vw - 32px));
   max-height: min(calc(100vh - 48px), 760px);
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
+  /* script.js sets --shot-col: a wide picture gets the wider column. */
+  grid-template-columns: var(--shot-col, 1.12fr) 1fr;
   /* The row must be allowed to shrink, or the body's auto min-height pushes
      it past max-height and overflow: hidden eats the Add to Cart button. */
   grid-template-rows: minmax(0, 1fr);
@@ -2614,14 +2617,26 @@ body[data-page="home"] .nav:not(.scrolled) .nav-links a.is-active::after {
   position: relative;
   min-height: 0;
   height: 100%;
-  overflow: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
+/* The whole picture, in its own proportions (--shot, set by script.js). The
+   name and description sit beneath it rather than the picture being cut down
+   to fill a tall column. */
 .shop-lightbox__img {
-  position: absolute;
-  inset: 0;
+  width: 100%;
+  aspect-ratio: var(--shot, 4 / 3);
   background-size: cover;
   background-position: center;
 }
+.shop-lightbox__words {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shop-lightbox__media .shop-lightbox__words { padding: 24px clamp(24px, 2.6vw, 34px) 28px; }
+.shop-lightbox__media .shop-lightbox__title { font-size: 34px; }
+.shop-lightbox__media .shop-lightbox__desc { font-size: 15px; line-height: 1.65; }
 .shop-lightbox__body {
   padding: clamp(28px, 3.2vw, 40px);
   padding-bottom: 0;
@@ -2776,18 +2791,25 @@ body[data-page="home"] .nav:not(.scrolled) .nav-links a.is-active::after {
     align-items: flex-end;
   }
   .shop-lightbox__card {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
+    /* One scrolling sheet, so the whole picture shows first and then moves
+       out of the way. The buttons stay pinned to the foot. */
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     width: 100vw;
     max-height: 92vh;
     max-height: 92dvh;
   }
-  .shop-lightbox__media {
-    height: 32vh;
-    height: 32dvh;
-    min-height: 200px;
-    max-height: 300px;
+  .shop-lightbox__close {
+    position: sticky;
+    top: 16px;
+    right: auto;
+    z-index: 3;
+    margin: 0 16px -38px auto;
   }
+  .shop-lightbox__media { height: auto; overflow: visible; }
+  .shop-lightbox__body { overflow: visible; }
   .shop-lightbox__title { font-size: 28px; }
   .shop-lightbox__body { padding: 24px 20px 0; }
 }
