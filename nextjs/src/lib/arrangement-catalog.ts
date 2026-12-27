@@ -43,7 +43,7 @@ const BASE = '/cinematic/assets/images/';
 
 export const CATALOG: Record<string, Arrangement> = {
   // ═══ THE VALENTINE EDIT ═══
-  // Ordered Jan 11 to Feb 8, 2027, delivered Feb 13 and 14. One price per size,
+  // Ordered Jan 11 to Feb 5, 2027, delivered Feb 13 and 14. One price per size,
   // whatever the palette. The rules that make these different from every other
   // order (dates, windows, flat delivery, its own cards) are in ./valentine.
   'valentine-paper-heart-petite': {

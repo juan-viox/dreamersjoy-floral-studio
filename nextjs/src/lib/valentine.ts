@@ -20,8 +20,8 @@ import { normalizeZip, zoneForZip } from './delivery-zones'
 
 /** Midnight at the start of Monday 11 January 2027, New Jersey time. */
 export const OPENS_AT = '2027-01-11T00:00:00-05:00'
-/** The end of Monday 8 February 2027. "Orders close at 11:59 PM." */
-export const CLOSES_AT = '2027-02-09T00:00:00-05:00'
+/** The end of Friday 5 February 2027. "Orders close at 11:59 PM." */
+export const CLOSES_AT = '2027-02-06T00:00:00-05:00'
 
 /** Flat, whatever the distance inside the delivery area. In cents. */
 export const VALENTINE_DELIVERY_CENTS = 2500
@@ -144,5 +144,5 @@ export function valentineDelivers(rawZip: string | null | undefined): boolean {
 /** Shown above the Pay button and in the invoice, alongside the usual terms. */
 export const VALENTINE_TERMS =
   'Valentine orders can be changed or cancelled free of charge until orders ' +
-  'close on Monday, February 8. After that the flowers have been bought for ' +
-  'your piece and we are not able to refund it.'
+  'close on Friday, February 5. After that every order is final: the flowers ' +
+  'are bought for your piece and we are not able to refund it.'

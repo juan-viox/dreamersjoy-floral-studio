@@ -728,14 +728,14 @@
 
   (function () {
     var now = Date.now();
-    var inSeason = now > Date.parse('2027-01-10T00:00:00Z') && now < Date.parse('2027-02-10T00:00:00Z');
+    var inSeason = now > Date.parse('2027-01-10T00:00:00Z') && now < Date.parse('2027-02-07T00:00:00Z');
     if (!djIsValentine && !inSeason) return;
     djLoadValentine().then(function (v) {
       if (!v) return;
       var note = document.getElementById('valentineStatus');
       if (note) {
         note.textContent =
-          v.status === 'open' ? 'Orders are open through Monday, February 8'
+          v.status === 'open' ? 'Orders are open through Friday, February 5'
           : v.status === 'before' ? 'Orders open Monday, January 11'
           : 'Orders are now closed. Thank you.';
       }
