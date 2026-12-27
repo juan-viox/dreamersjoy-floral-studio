@@ -102,12 +102,43 @@ const OTHER_BERGEN_ZIPS = new Set([
   '07495', // Mahwah
 ])
 
-/** Bergen County, plus the neighbouring towns the studio already drives to. */
+/**
+ * Passaic, north Essex and east Morris towns no farther out than Wayne,
+ * Clifton or Montclair. The studio delivers to these without being asked;
+ * only New York City, Hoboken, Newark and beyond are settled by email.
+ */
+const NEIGHBOUR_ZIPS = new Set([
+  '07501', '07502', '07503', '07504', '07505', '07513', '07514', '07522', '07524', // Paterson
+  '07508', // Haledon, North Haledon, Prospect Park
+  '07055', // Passaic
+  '07403', // Bloomingdale
+  '07420', // Haskell
+  '07456', // Ringwood
+  '07035', // Lincoln Park
+  '07440', // Pequannock
+  '07444', // Pompton Plains
+  '07457', // Riverdale
+  '07003', // Bloomfield
+  '07004', // Fairfield
+  '07006', // Caldwell, West Caldwell
+  '07009', // Cedar Grove
+  '07021', // Essex Fells
+  '07028', // Glen Ridge
+  '07068', // Roseland
+  '07110', // Nutley
+])
+
+/** Bergen County, plus the neighbouring towns the studio drives to. */
 export function valentineDelivers(rawZip: string | null | undefined): boolean {
   const zip = normalizeZip(rawZip)
   if (!zip) return false
   const zone = zoneForZip(zip)
-  return zone === 'local' || zone === 'nearby' || OTHER_BERGEN_ZIPS.has(zip)
+  return (
+    zone === 'local' ||
+    zone === 'nearby' ||
+    OTHER_BERGEN_ZIPS.has(zip) ||
+    NEIGHBOUR_ZIPS.has(zip)
+  )
 }
 
 /** Shown above the Pay button and in the invoice, alongside the usual terms. */
