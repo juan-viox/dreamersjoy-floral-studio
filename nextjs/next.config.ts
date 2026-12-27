@@ -9,6 +9,7 @@ import type { NextConfig } from "next";
 const STATIC_MARKETING_PAGES = [
   'shop',
   'winter-edit',
+  'valentine-edit',
   'subscriptions',
   'our-process',
   'studio-series',
@@ -84,6 +85,11 @@ const nextConfig: NextConfig = {
       // on an edit whose flowers are months out of date.
       { source: '/mothers-day', destination: '/winter-edit', permanent: true },
       { source: '/fall-edit', destination: '/winter-edit', permanent: true },
+
+      // What people type when they have only heard the name. Temporary, since
+      // next year's edit may live somewhere else.
+      { source: '/valentine', destination: '/valentine-edit', permanent: false },
+      { source: '/valentines', destination: '/valentine-edit', permanent: false },
 
       // This project still carries an older copy of the CRM under
       // src/app/(app) and src/app/(auth). It talks to the same Supabase

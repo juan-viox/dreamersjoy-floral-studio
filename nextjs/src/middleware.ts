@@ -6,7 +6,7 @@ const publicPaths = [
   '/login', '/signup', '/auth/callback', '/portal-login',
   '/order', '/delivery', '/invite',
   // Public marketing pages (multi-page site)
-  '/shop', '/winter-edit', '/studio-series', '/subscriptions',
+  '/shop', '/winter-edit', '/valentine-edit', '/studio-series', '/subscriptions',
   '/gallery', '/about',
   '/inquire', '/our-process', '/journal', '/terms',
   // Legacy paths kept for the 301 redirect handler below

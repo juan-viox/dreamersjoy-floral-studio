@@ -705,6 +705,57 @@
 
   // ─── SHOP LIGHTBOX ───
 
+  // ─── THE VALENTINE EDIT ───
+  // Opens and closes on dates held in src/lib/valentine.ts and served from
+  // /api/public/valentine. The menu link, the home page band and the order form
+  // all follow that one answer, so nobody has to be at a desk when it opens.
+  //
+  // The dates below are only a rough guard so that the other ten months of the
+  // year do not spend a request asking. They are not the opening hours.
+  var djIsValentine = document.body.getAttribute('data-page') === 'valentine-edit';
+  var djValentinePromise = null;
+  function djLoadValentine() {
+    if (!djValentinePromise) {
+      djValentinePromise = fetch('/api/public/valentine')
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .catch(function (err) {
+          console.error('[valentine] could not read the collection status:', err);
+          return null;
+        });
+    }
+    return djValentinePromise;
+  }
+
+  (function () {
+    var now = Date.now();
+    var inSeason = now > Date.parse('2027-01-10T00:00:00Z') && now < Date.parse('2027-02-07T00:00:00Z');
+    if (!djIsValentine && !inSeason) return;
+    djLoadValentine().then(function (v) {
+      if (!v) return;
+      var note = document.getElementById('valentineStatus');
+      if (note) {
+        note.textContent =
+          v.status === 'open' ? 'Orders are open through Friday, February 5'
+          : v.status === 'before' ? 'Orders open Monday, January 11'
+          : 'Orders are now closed. Thank you.';
+      }
+      if (v.status !== 'open') return;
+      var band = document.getElementById('valentineBand');
+      if (band) band.hidden = false;
+      document.querySelectorAll('.nav-links a[href="/winter-edit"], .nav-mobile a[href="/winter-edit"]').forEach(function (link) {
+        var mobile = link.classList.contains('mobile-link');
+        var item = (mobile ? link : link.parentNode).cloneNode(true);
+        var a = mobile ? item : item.querySelector('a');
+        a.setAttribute('href', '/valentine-edit');
+        a.textContent = 'Valentine\u2019s';
+        a.classList.toggle('is-active', djIsValentine);
+        var from = mobile ? link : link.parentNode;
+        from.parentNode.insertBefore(item, from);
+        if (!mobile) from.parentNode.classList.add('has-valentine');
+      });
+    });
+  })();
+
   // ─── ENCLOSURE CARD PICKER ───
   // Every arrangement goes out with a handwritten card, so the card has to be
   // chosen before payment — the checkout API rejects an order without one.
@@ -739,14 +790,30 @@
     { id: 'blank', label: 'No printed occasion \u2014 blank card' }
   ];
 
+  var DJ_FALLBACK_VALENTINE_CARDS = [
+    { id: 'happy-valentines', label: 'Happy Valentine\u2019s Day' },
+    { id: 'i-love-you', label: 'I Love You' },
+    { id: 'xoxo', label: 'XOXO' },
+    { id: 'thinking-of-you', label: 'Thinking of You' },
+    { id: 'i-appreciate-you', label: 'I Appreciate You' }
+  ];
+  var DJ_FALLBACK_WINDOWS = [
+    { id: 'sat-am', day: 'Saturday, February 13', time: '10 AM to 1 PM' },
+    { id: 'sat-pm', day: 'Saturday, February 13', time: '2 to 5 PM' },
+    { id: 'sun-am', day: 'Sunday, February 14', time: '10 AM to 1 PM' },
+    { id: 'sun-pm', day: 'Sunday, February 14', time: '2 to 5 PM' }
+  ];
+
   var djCardsPromise = null;
   function djLoadCards() {
     if (!djCardsPromise) {
-      djCardsPromise = fetch('/api/public/occasion-cards')
-        .then(function (res) { return res.ok ? res.json() : null; })
+      djCardsPromise = (djIsValentine
+        ? djLoadValentine()
+        : fetch('/api/public/occasion-cards').then(function (res) { return res.ok ? res.json() : null; }))
         .then(function (data) {
           var cards = data && data.cards;
-          return (cards && cards.length) ? cards : DJ_FALLBACK_CARDS;
+          if (cards && cards.length) return cards;
+          return djIsValentine ? DJ_FALLBACK_VALENTINE_CARDS : DJ_FALLBACK_CARDS;
         })
         .catch(function (err) {
           console.error('[cards] card list unreachable, using the built-in list:', err);
@@ -831,7 +898,9 @@
       var zipNote = document.createElement('p');
       zipNote.className = 'shop-lightbox__zip-note';
       zipNote.id = idPrefix + 'ZipNote';
-      zipNote.textContent = 'So we can show you the right delivery price.';
+      zipNote.textContent = djIsValentine
+        ? 'Hand delivery is $25, in and around Bergen County.'
+        : 'So we can show you the right delivery price.';
 
       var terms = document.createElement('p');
       terms.className = 'shop-lightbox__terms';
@@ -889,6 +958,36 @@
     var lbInquire = document.getElementById('shopLightboxInquire');
     var lastTrigger = null;
     var lbSelectedId = null;
+
+    // Name and description: under the picture on a computer, at the head of
+    // the form on a phone.
+    var lbSheet = lightbox.querySelector('.shop-lightbox__card');
+    var lbBody = lightbox.querySelector('.shop-lightbox__body');
+    var lbWords = document.createElement('div');
+    lbWords.className = 'shop-lightbox__words';
+    [lbCollection, lbTitle, lbDesc].forEach(function (el) { lbWords.appendChild(el); });
+    var lbNarrow = window.matchMedia('(max-width: 760px)');
+    function placeWords() {
+      if (lbNarrow.matches) lbBody.insertBefore(lbWords, lbBody.firstChild);
+      else lbImg.parentNode.appendChild(lbWords);
+    }
+    placeWords();
+    if (lbNarrow.addEventListener) lbNarrow.addEventListener('change', placeWords);
+
+    // Show each picture whole, whatever its proportions.
+    function showPicture(src) {
+      lbImg.style.backgroundImage = 'url("' + src + '")';
+      var probe = new Image();
+      function fit() {
+        if (!probe.naturalWidth || lbImg.getAttribute('data-src') !== src) return;
+        lbImg.style.setProperty('--shot', probe.naturalWidth + ' / ' + probe.naturalHeight);
+        lbSheet.style.setProperty('--shot-col', probe.naturalWidth / probe.naturalHeight > 1.2 ? '1.12fr' : '0.86fr');
+      }
+      lbImg.setAttribute('data-src', src);
+      probe.onload = fit;
+      probe.src = src;
+      if (probe.complete) fit();
+    }
     var lbPicker = djAttachCardPicker(lbCta.parentNode, 'shopLightbox');
     var lbCardSelect = lbPicker.select;
     var lbMessage = lbPicker.message;
@@ -901,6 +1000,51 @@
       });
     }
 
+    // The Valentine Edit only: which of the four delivery windows. Sits under
+    // the size, and has to be answered before the button opens.
+    var lbSlot = null;
+    var lbSlotList = null;
+    var lbClosed = '';
+    function selectSlot(id) {
+      lbSlot = id;
+      lbSlotList.querySelectorAll('button').forEach(function (b) {
+        var on = b.getAttribute('data-slot') === id;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      refreshCta();
+    }
+    if (djIsValentine && lbCardSelect) {
+      var slotLabel = document.createElement('p');
+      slotLabel.className = 'shop-lightbox__sizes-label';
+      slotLabel.textContent = 'Delivery day and time';
+      lbSlotList = document.createElement('div');
+      lbSlotList.className = 'shop-lightbox__slots';
+      lbSlotList.setAttribute('role', 'radiogroup');
+      lbSlotList.setAttribute('aria-label', 'Delivery day and time');
+      var enclosure = lbCardSelect.parentNode;
+      enclosure.insertBefore(lbSlotList, enclosure.firstChild);
+      enclosure.insertBefore(slotLabel, lbSlotList);
+      djLoadValentine().then(function (v) {
+        ((v && v.windows) || DJ_FALLBACK_WINDOWS).forEach(function (w) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('role', 'radio');
+          b.setAttribute('aria-checked', 'false');
+          b.setAttribute('data-slot', w.id);
+          b.innerHTML = '<span></span><small></small>';
+          b.firstChild.textContent = w.day;
+          b.lastChild.textContent = w.time;
+          b.addEventListener('click', function () { selectSlot(w.id); });
+          lbSlotList.appendChild(b);
+        });
+        if (v && v.status === 'before') lbClosed = 'Orders open Monday, January 11';
+        if (v && v.status === 'closed') lbClosed = 'Orders are now closed';
+        refreshCta();
+      });
+      if (lbZip) lbZip.addEventListener('input', refreshCta);
+    }
+
     // What the chosen size reads as, so the hint can go back to it once the
     // card question is answered rather than leaving a stale instruction under
     // a button that is plainly already enabled.
@@ -909,12 +1053,19 @@
     /** The button opens only when there is both a size and a card. */
     function refreshCta() {
       var haveCard = !lbCardSelect || !!lbCardSelect.value;
-      var ready = !!lbSelectedId && haveCard;
-      lbCta.disabled = !ready;
-      if (!lbSelectedId) {
+      var haveSlot = !lbSlotList || !!lbSlot;
+      var haveZip = !lbSlotList || !lbZip || /^\d{5}/.test(lbZip.value.trim());
+      lbCta.disabled = !(lbSelectedId && haveCard && haveSlot && haveZip) || !!lbClosed;
+      if (lbClosed) {
+        lbHint.textContent = lbClosed;
+      } else if (!lbSelectedId) {
         lbHint.textContent = 'Select a size to continue';
+      } else if (!haveSlot) {
+        lbHint.textContent = 'Choose a delivery day and time to continue';
       } else if (!haveCard) {
         lbHint.textContent = 'Choose a card to continue';
+      } else if (!haveZip) {
+        lbHint.textContent = 'Enter the delivery ZIP to continue';
       } else {
         lbHint.textContent = lbSizeSummary;
       }
@@ -930,8 +1081,9 @@
       }
       if (lbMessage) lbMessage.value = '';
       if (lbZip) lbZip.value = '';
-      if (lbZipNote) lbZipNote.textContent = 'So we can show you the right delivery price.';
-      lbImg.style.backgroundImage = 'url("' + card.getAttribute('data-image') + '")';
+      if (lbZipNote && !djIsValentine) lbZipNote.textContent = 'So we can show you the right delivery price.';
+      if (lbSlotList) selectSlot(null);
+      showPicture(card.getAttribute('data-image'));
       lbCollection.textContent = card.getAttribute('data-collection') || '';
       // Display the palette/collection name as the modal title (size choices below)
       var name = card.getAttribute('data-name') || '';
@@ -991,6 +1143,7 @@
       lightbox.classList.add('is-open');
       lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      [lbSheet, lbBody, lbImg.parentNode].forEach(function (el) { el.scrollTop = 0; });
     }
     function closeLightbox() {
       lightbox.classList.remove('is-open');
@@ -1017,9 +1170,19 @@
           card_occasion: lbCardSelect ? lbCardSelect.value : '',
           card_message: lbMessage ? lbMessage.value.slice(0, 240) : '',
           delivery_zip: lbZip ? lbZip.value.trim() : '',
+          delivery_window: lbSlot || '',
         }),
       })
-        .then(function(res) { if (!res.ok) throw new Error('checkout failed'); return res.json(); })
+        .then(function(res) {
+          if (res.ok) return res.json();
+          // Some refusals carry a sentence written for the customer, such as a
+          // ZIP we do not reach. Everything else keeps the general apology.
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            var err = new Error('checkout failed');
+            if (body.show) err.forCustomer = body.error;
+            throw err;
+          });
+        })
         .then(function(data) {
           if (data.url) { window.location.href = data.url; }
           else { throw new Error('no checkout url'); }
@@ -1028,6 +1191,7 @@
           console.error('[shop-lightbox] checkout failed:', err);
           lbCta.disabled = false;
           lbCta.textContent = 'Add to Cart';
+          if (err.forCustomer) { lbHint.textContent = err.forCustomer; return; }
           if (window.djToast) {
             window.djToast({
               type: 'error',

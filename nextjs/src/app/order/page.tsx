@@ -2,25 +2,26 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { getArrangement } from '@/lib/arrangement-catalog'
 
-const arrangements = [
+const listed = [
   // ═══ THE WINTER EDIT ═══
-  { id: 'winter-spiced-cream-petite', name: 'Winter Edit — Spiced Cream (Petite Centerpiece)', price: '$95', desc: '4–6" vessel. Toffee garden roses, cappuccino ranunculus, cream lisianthus, dusty miller.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-spiced-cream-signature', name: 'Winter Edit — Spiced Cream (Signature Centerpiece)', price: '$155', desc: '7–9" vessel. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, nigella pods, dusty miller.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-spiced-cream-statement', name: 'Winter Edit — Spiced Cream (Statement Centerpiece)', price: '$245', desc: '12–16" vessel. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, white hellebore, nigella pods, bleached birch, dusty miller.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-spiced-cream-bouquet', name: 'Winter Edit — Spiced Cream (Hand-Tied Bouquet)', price: '$115', desc: 'Hand-tied, wrapped in unbleached paper. Cream amaryllis, toffee garden roses, cappuccino ranunculus, cream lisianthus, nigella pods.', category: 'The Winter Edit — Hand-Tied Bouquets' },
-  { id: 'winter-juniper-smoke-petite', name: 'Winter Edit — Juniper Smoke (Petite Centerpiece)', price: '$95', desc: '4–6" vessel. White amaryllis, paperwhite narcissus, cream lisianthus, berried juniper, cedar.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-juniper-smoke-signature', name: 'Winter Edit — Juniper Smoke (Signature Centerpiece)', price: '$155', desc: '7–9" vessel. White amaryllis, paperwhite narcissus, white hellebore, cream lisianthus, berried juniper, cedar, blue spruce.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-juniper-smoke-statement', name: 'Winter Edit — Juniper Smoke (Statement Centerpiece)', price: '$245', desc: '12–16" vessel. Two white amaryllis, paperwhite narcissus, white hellebore, cream lisianthus, berried juniper, cedar, blue spruce.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-juniper-smoke-bouquet', name: 'Winter Edit — Juniper Smoke (Hand-Tied Bouquet)', price: '$115', desc: 'Hand-tied, wrapped in unbleached paper. White amaryllis, paperwhite narcissus, white hellebore, berried juniper, cedar.', category: 'The Winter Edit — Hand-Tied Bouquets' },
-  { id: 'winter-garnet-hour-petite', name: 'Winter Edit — Garnet Hour (Petite Centerpiece)', price: '$95', desc: '4–6" vessel. Burgundy amaryllis, plum anemone, oxblood ranunculus, burgundy hypericum, dusty miller.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-garnet-hour-signature', name: 'Winter Edit — Garnet Hour (Signature Centerpiece)', price: '$155', desc: '7–9" vessel. Burgundy amaryllis, plum anemone, oxblood ranunculus, black-plum hellebore, burgundy hypericum, steel-blue eryngium.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-garnet-hour-statement', name: 'Winter Edit — Garnet Hour (Statement Centerpiece)', price: '$245', desc: '12–16" vessel. Two burgundy amaryllis, plum anemone, oxblood ranunculus, black-plum hellebore, burgundy garden rose, steel-blue eryngium.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-garnet-hour-bouquet', name: 'Winter Edit — Garnet Hour (Hand-Tied Bouquet)', price: '$115', desc: 'Hand-tied, wrapped in unbleached paper. Burgundy amaryllis, plum anemone, oxblood ranunculus, black-plum hellebore, burgundy hypericum.', category: 'The Winter Edit — Hand-Tied Bouquets' },
-  { id: 'winter-silver-thaw-petite', name: 'Winter Edit — Silver Thaw (Petite Centerpiece)', price: '$95', desc: '4–6" vessel. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, baby blue eucalyptus, dusty miller.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-silver-thaw-signature', name: 'Winter Edit — Silver Thaw (Signature Centerpiece)', price: '$155', desc: '7–9" vessel. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, silver brunia, baby blue eucalyptus.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-silver-thaw-statement', name: 'Winter Edit — Silver Thaw (Statement Centerpiece)', price: '$245', desc: '12–16" vessel. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, silver brunia, white hellebore, baby blue eucalyptus.', category: 'The Winter Edit — Centerpieces' },
-  { id: 'winter-silver-thaw-bouquet', name: 'Winter Edit — Silver Thaw (Hand-Tied Bouquet)', price: '$115', desc: 'Hand-tied, wrapped in unbleached paper. White anemone, white ranunculus, pale tweedia, steel-blue eryngium, silver brunia.', category: 'The Winter Edit — Hand-Tied Bouquets' },
+  { id: 'winter-spiced-cream-petite', name: 'Winter Edit — Spiced Cream (Petite Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-spiced-cream-signature', name: 'Winter Edit — Spiced Cream (Signature Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-spiced-cream-statement', name: 'Winter Edit — Spiced Cream (Statement Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-spiced-cream-bouquet', name: 'Winter Edit — Spiced Cream (Hand-Tied Bouquet)', price: '', desc: '', category: 'The Winter Edit — Hand-Tied Bouquets' },
+  { id: 'winter-juniper-smoke-petite', name: 'Winter Edit — Juniper Smoke (Petite Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-juniper-smoke-signature', name: 'Winter Edit — Juniper Smoke (Signature Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-juniper-smoke-statement', name: 'Winter Edit — Juniper Smoke (Statement Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-juniper-smoke-bouquet', name: 'Winter Edit — Juniper Smoke (Hand-Tied Bouquet)', price: '', desc: '', category: 'The Winter Edit — Hand-Tied Bouquets' },
+  { id: 'winter-garnet-hour-petite', name: 'Winter Edit — Garnet Hour (Petite Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-garnet-hour-signature', name: 'Winter Edit — Garnet Hour (Signature Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-garnet-hour-statement', name: 'Winter Edit — Garnet Hour (Statement Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-garnet-hour-bouquet', name: 'Winter Edit — Garnet Hour (Hand-Tied Bouquet)', price: '', desc: '', category: 'The Winter Edit — Hand-Tied Bouquets' },
+  { id: 'winter-silver-thaw-petite', name: 'Winter Edit — Silver Thaw (Petite Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-silver-thaw-signature', name: 'Winter Edit — Silver Thaw (Signature Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-silver-thaw-statement', name: 'Winter Edit — Silver Thaw (Statement Centerpiece)', price: '', desc: '', category: 'The Winter Edit — Centerpieces' },
+  { id: 'winter-silver-thaw-bouquet', name: 'Winter Edit — Silver Thaw (Hand-Tied Bouquet)', price: '', desc: '', category: 'The Winter Edit — Hand-Tied Bouquets' },
   // ═══ HAND-TIED BOUQUETS ═══
   { id: 'small-bouquet', name: 'Small Bouquet', price: '$75+', desc: 'A delicate, thoughtfully composed bouquet. Perfect for simple gestures and everyday moments.', category: 'Hand-Tied Bouquets' },
   { id: 'medium-bouquet', name: 'Medium Bouquet', price: '$95 – $125', desc: 'A balanced, fuller bouquet with a curated mix of seasonal florals.', category: 'Hand-Tied Bouquets' },
@@ -44,6 +45,17 @@ const arrangements = [
   { id: 'statement', name: 'Statement Arrangement', price: '$175+', desc: 'Sculptural and expressive. Designed to anchor a space and draw the eye with effortless presence.', category: 'Seasonal Arrangements' },
   { id: 'collectors', name: "Collector’s Piece", price: '$250+', desc: 'One-of-a-kind and highly composed. Designed for those who appreciate exceptional floral work.', category: 'Seasonal Arrangements' },
 ]
+
+/**
+ * The Winter Edit's price and description come from the catalog that Stripe
+ * charges from. They used to be typed out again here, and when the edit was
+ * repriced in December 2026 this copy was missed: it went on quoting $95 for a
+ * piece that costs $155.
+ */
+const arrangements = listed.map((a) => {
+  const live = a.id.startsWith('winter-') ? getArrangement(a.id) : null
+  return live ? { ...a, price: `$${live.amount / 100}`, desc: live.description } : a
+})
 
 // The seasonal edit currently running. /winter-edit links here as
 // /order?collection=winter-edit; both values change together each season.

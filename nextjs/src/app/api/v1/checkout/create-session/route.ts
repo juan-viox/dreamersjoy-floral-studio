@@ -24,6 +24,20 @@ import {
 } from '@/lib/pricing';
 import { zoneForZip, normalizeZip } from '@/lib/delivery-zones';
 import { TERMS_SUMMARY, INVOICE_FOOTER } from '@/lib/order-terms';
+import {
+  getDeliveryWindow,
+  getValentineCard,
+  isValentine,
+  valentineDelivers,
+  valentineStatus,
+  VALENTINE_DELIVERY_CENTS,
+  VALENTINE_TERMS,
+} from '@/lib/valentine';
+
+/** Refuse, with words the shop can put straight in front of the customer. */
+function refuse(message: string) {
+  return NextResponse.json({ error: message, show: true }, { status: 422 });
+}
 
 export async function POST(request: Request) {
   try {
@@ -35,6 +49,7 @@ export async function POST(request: Request) {
       card_occasion,
       delivery_date,
       delivery_zip,
+      delivery_window,
     } = body as {
       arrangement_id?: string;
       quantity?: number;
@@ -42,6 +57,7 @@ export async function POST(request: Request) {
       card_occasion?: string;
       delivery_date?: string;
       delivery_zip?: string;
+      delivery_window?: string;
     };
 
     if (!arrangement_id) {
@@ -55,7 +71,11 @@ export async function POST(request: Request) {
     // optional — and it has to be chosen BEFORE payment, not chased up
     // afterwards. The browser disables its own button, but that is a
     // courtesy; this is the check that actually holds.
-    const card = getOccasionCard(card_occasion);
+    // The Valentine Edit has its own five printed cards.
+    const valentine = isValentine(arrangement_id);
+    const card = valentine
+      ? getValentineCard(card_occasion)
+      : getOccasionCard(card_occasion);
     if (!card) {
       return NextResponse.json(
         { error: 'Choose a card before checking out.' },
@@ -70,6 +90,29 @@ export async function POST(request: Request) {
         { status: 404 },
       );
     }
+
+    // The Valentine Edit keeps dates and an area that no other order has.
+    // Checked here because the page can be left open in a tab past the close.
+    const slot = valentine ? getDeliveryWindow(delivery_window) : null;
+    if (valentine) {
+      const status = valentineStatus();
+      if (status === 'before' && process.env.VERCEL_ENV === 'production') {
+        return refuse('Valentine orders open Monday, January 11.');
+      }
+      if (status === 'closed') {
+        return refuse('Valentine orders are now closed. Thank you for thinking of us.');
+      }
+      if (!slot) return refuse('Choose a delivery day and time to continue.');
+      if (!normalizeZip(delivery_zip)) {
+        return refuse('Enter the ZIP code we are delivering to.');
+      }
+      if (!valentineDelivers(delivery_zip)) {
+        return refuse(
+          'We hand deliver the Valentine Edit in and around Bergen County, and that ZIP is outside our area. Email hello@dreamersjoystudio.com and we will see what we can do.',
+        );
+      }
+    }
+    const slotLabel = slot ? `${slot.day}, ${slot.time}` : '';
 
     // Safety: clamp quantity
     const qty = Math.min(Math.max(1, Number(quantity) || 1), 10);
@@ -90,7 +133,18 @@ export async function POST(request: Request) {
       ? SHIPPING_OPTIONS.filter((o) => o.id === zone)
       : SHIPPING_OPTIONS;
 
-    const shippingOptions = offered.map((opt) => {
+    const shippingOptions = slot
+      ? [
+          {
+            shipping_rate_data: {
+              type: 'fixed_amount' as const,
+              display_name: `Hand delivery: ${slotLabel}`,
+              fixed_amount: { amount: VALENTINE_DELIVERY_CENTS, currency: 'usd' },
+              metadata: { zone_id: 'valentine', window_id: slot.id },
+            },
+          },
+        ]
+      : offered.map((opt) => {
       // Every delivery is charged at its zone's rate. There is no waiver: a
       // round trip costs the studio the same whatever the order is worth.
       const amount = opt.amount;
@@ -178,13 +232,19 @@ export async function POST(request: Request) {
           optional: true,
           text: { maximum_length: 240 },
         },
-        {
-          key: 'delivery_date',
-          label: { type: 'custom', custom: 'Requested delivery date' },
-          type: 'text',
-          optional: true,
-          text: { maximum_length: 24 },
-        },
+        // Not asked when a Valentine window is already chosen: a second,
+        // free-text date could only contradict it.
+        ...(slot
+          ? []
+          : [
+              {
+                key: 'delivery_date',
+                label: { type: 'custom' as const, custom: 'Requested delivery date' },
+                type: 'text' as const,
+                optional: true,
+                text: { maximum_length: 24 },
+              },
+            ]),
         {
           key: 'recipient_name',
           label: { type: 'custom', custom: 'Recipient name (if a gift)' },
@@ -200,26 +260,32 @@ export async function POST(request: Request) {
         enabled: true,
         invoice_data: {
           description: `${arrangement.name} — DreamersJoy Floral Studio`,
-          footer: INVOICE_FOOTER,
+          footer: valentine ? `${VALENTINE_TERMS}\n\n${INVOICE_FOOTER}` : INVOICE_FOOTER,
           metadata: { arrangement_id: arrangement.id, card_occasion: card.id },
         },
       },
       // Shown directly above the Pay button — the last moment at which a term
       // can actually set an expectation.
       custom_text: {
-        submit: { message: TERMS_SUMMARY },
+        submit: {
+          message: valentine
+            ? // The usual summary says the date is confirmed by email. Here the
+              // customer has just chosen it, so that sentence would be wrong.
+              `${VALENTINE_TERMS} ${TERMS_SUMMARY.replace('Your delivery date is confirmed by email. ', '')}`
+            : TERMS_SUMMARY,
+        },
       },
       metadata: {
         arrangement_id: arrangement.id,
         delivery_zip: zip ?? '',
-        delivery_zone: zone ?? 'unresolved',
+        delivery_zone: slot ? 'valentine' : (zone ?? 'unresolved'),
         arrangement_name: arrangement.name,
         collection: arrangement.collection,
         size: arrangement.size,
         card_message: card_message?.slice(0, 240) || '',
         card_occasion: card.label,
         card_occasion_id: card.id,
-        delivery_date: delivery_date?.slice(0, 24) || '',
+        delivery_date: slotLabel || delivery_date?.slice(0, 24) || '',
         processing_fee_percent: String(PROCESSING_FEE_PERCENT),
         processing_fee_cents: String(feeCents),
         source: 'dreamersjoy_web_checkout',
