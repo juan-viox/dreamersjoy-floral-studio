@@ -18,8 +18,8 @@
 import type { OccasionCard } from './occasion-cards'
 import { normalizeZip, zoneForZip } from './delivery-zones'
 
-/** Midnight at the start of Monday 11 January 2027, New Jersey time. */
-export const OPENS_AT = '2027-01-11T00:00:00-05:00'
+/** Midnight at the start of Thursday 7 January 2027, New Jersey time. */
+export const OPENS_AT = '2027-01-07T00:00:00-05:00'
 /** The end of Friday 5 February 2027. "Orders close at 11:59 PM." */
 export const CLOSES_AT = '2027-02-06T00:00:00-05:00'
 

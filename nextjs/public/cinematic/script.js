@@ -728,7 +728,7 @@
 
   (function () {
     var now = Date.now();
-    var inSeason = now > Date.parse('2027-01-10T00:00:00Z') && now < Date.parse('2027-02-07T00:00:00Z');
+    var inSeason = now > Date.parse('2027-01-06T00:00:00Z') && now < Date.parse('2027-02-07T00:00:00Z');
     if (!djIsValentine && !inSeason) return;
     djLoadValentine().then(function (v) {
       if (!v) return;
@@ -736,7 +736,7 @@
       if (note) {
         note.textContent =
           v.status === 'open' ? 'Orders are open through Friday, February 5'
-          : v.status === 'before' ? 'Orders open Monday, January 11'
+          : v.status === 'before' ? 'Orders open Thursday, January 7'
           : 'Orders are now closed. Thank you.';
       }
       if (v.status !== 'open') return;
@@ -1038,7 +1038,7 @@
           b.addEventListener('click', function () { selectSlot(w.id); });
           lbSlotList.appendChild(b);
         });
-        if (v && v.status === 'before') lbClosed = 'Orders open Monday, January 11';
+        if (v && v.status === 'before') lbClosed = 'Orders open Thursday, January 7';
         if (v && v.status === 'closed') lbClosed = 'Orders are now closed';
         refreshCta();
       });
