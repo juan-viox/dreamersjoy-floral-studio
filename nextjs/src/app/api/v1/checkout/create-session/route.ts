@@ -97,7 +97,7 @@ export async function POST(request: Request) {
     if (valentine) {
       const status = valentineStatus();
       if (status === 'before' && process.env.VERCEL_ENV === 'production') {
-        return refuse('Valentine orders open Monday, January 11.');
+        return refuse('Valentine orders open Tuesday, January 5.');
       }
       if (status === 'closed') {
         return refuse('Valentine orders are now closed. Thank you for thinking of us.');
