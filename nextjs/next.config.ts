@@ -9,6 +9,7 @@ import type { NextConfig } from "next";
 const STATIC_MARKETING_PAGES = [
   'shop',
   'winter-edit',
+  'spring-edit',
   'valentine-edit',
   'subscriptions',
   'our-process',

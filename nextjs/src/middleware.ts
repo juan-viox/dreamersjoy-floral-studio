@@ -1,12 +1,13 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { springIsHidden } from '@/lib/spring'
 
 /** Paths that never require authentication */
 const publicPaths = [
   '/login', '/signup', '/auth/callback', '/portal-login',
   '/order', '/delivery', '/invite',
   // Public marketing pages (multi-page site)
-  '/shop', '/winter-edit', '/valentine-edit', '/studio-series', '/subscriptions',
+  '/shop', '/winter-edit', '/spring-edit', '/valentine-edit', '/studio-series', '/subscriptions',
   '/gallery', '/about',
   '/inquire', '/our-process', '/journal', '/terms',
   // Legacy paths kept for the 301 redirect handler below
@@ -32,6 +33,21 @@ const crmPaths = [
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  // ── The Spring Edit stays out of sight until it opens ──
+  //     Anyone who finds the address early lands on the Winter Edit instead.
+  //     /spring-edit?preview shows it, so the studio can look it over; nothing
+  //     can be ordered from it before the date (see the checkout route).
+  if (/^\/(cinematic\/)?spring-edit(\.html)?\/?$/.test(pathname) && springIsHidden()) {
+    if (!request.nextUrl.searchParams.has('preview')) {
+      const url = request.nextUrl.clone()
+      url.pathname = '/winter-edit'
+      return NextResponse.redirect(url, 307)
+    }
+    const response = NextResponse.next()
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+    return response
+  }
 
   // ── 0. Allow the cinematic site root and its static assets ──
   if (pathname === '/' || pathname.startsWith('/cinematic')) {

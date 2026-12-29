@@ -33,6 +33,7 @@ import {
   VALENTINE_DELIVERY_CENTS,
   VALENTINE_TERMS,
 } from '@/lib/valentine';
+import { isSpring, springIsHidden } from '@/lib/spring';
 
 /** Refuse, with words the shop can put straight in front of the customer. */
 function refuse(message: string) {
@@ -89,6 +90,10 @@ export async function POST(request: Request) {
         { error: `Unknown arrangement: ${arrangement_id}` },
         { status: 404 },
       );
+    }
+
+    if (isSpring(arrangement_id) && springIsHidden()) {
+      return refuse('Spring Edit orders open Monday, March 15.');
     }
 
     // The Valentine Edit keeps dates and an area that no other order has.
