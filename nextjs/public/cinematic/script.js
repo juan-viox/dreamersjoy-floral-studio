@@ -756,6 +756,52 @@
     });
   })();
 
+  // ─── THE SPRING EDIT ───
+  // Opens on the date held in src/lib/spring.ts and served from
+  // /api/public/spring. When it opens, its link joins the menu next to Winter
+  // and its band appears on the home page. When winter ends, its link takes
+  // Winter's place and the winter section on the home page steps aside.
+  //
+  // The date below only stops the site asking months early.
+  var djIsSpring = document.body.getAttribute('data-page') === 'spring-edit';
+  var djSpringClosed = '';
+  var djSpringPromise = null;
+  if (djIsSpring || Date.now() > Date.parse('2027-03-14T00:00:00Z')) {
+    djSpringPromise = fetch('/api/public/spring')
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .catch(function (err) {
+        console.error('[spring] could not read the collection status:', err);
+        return null;
+      });
+    djSpringPromise.then(function (s) {
+      if (!s) return;
+      if (s.status !== 'open') {
+        djSpringClosed = 'Orders open Monday, March 15';
+        var note = document.getElementById('springStatus');
+        if (note) { note.textContent = djSpringClosed; note.hidden = false; }
+        return;
+      }
+      var band = document.getElementById('springBand');
+      if (band) band.hidden = false;
+      var winter = document.getElementById('winterSpotlight');
+      if (winter && s.winterOver) winter.hidden = true;
+      document.querySelectorAll('.nav-links a[href="/winter-edit"], .nav-mobile a[href="/winter-edit"], footer a[href="/winter-edit"]').forEach(function (link) {
+        var inFooter = !!link.closest('footer');
+        var bare = link.classList.contains('mobile-link');
+        if (!s.winterOver) {
+          var from = bare ? link : link.parentNode;
+          var item = from.cloneNode(true);
+          from.parentNode.insertBefore(item, from);
+          if (!bare && !inFooter) from.parentNode.classList.add('has-valentine');
+          link = bare ? item : item.querySelector('a');
+        }
+        link.setAttribute('href', '/spring-edit');
+        link.textContent = 'Spring Edit';
+        if (!inFooter) link.classList.toggle('is-active', djIsSpring);
+      });
+    });
+  }
+
   // ─── ENCLOSURE CARD PICKER ───
   // Every arrangement goes out with a handwritten card, so the card has to be
   // chosen before payment — the checkout API rejects an order without one.
@@ -1043,6 +1089,13 @@
         refreshCta();
       });
       if (lbZip) lbZip.addEventListener('input', refreshCta);
+    }
+
+    if (djIsSpring) {
+      djSpringPromise.then(function () {
+        lbClosed = djSpringClosed;
+        refreshCta();
+      });
     }
 
     // What the chosen size reads as, so the hint can go back to it once the
