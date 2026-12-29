@@ -412,6 +412,92 @@ body[data-page="home"] .nav:not(.scrolled) .nav-hamburger span {
   50% { opacity: 1; transform: scaleY(1); }
 }
 
+/* Spring home hero. The server adds data-season="spring" to the home page when
+   the Spring Edit opens (src/lib/spring-home.ts). A bright picture, so there is
+   no dark scrim: navy wording on the open wall, beside the flowers on a wide
+   screen and above them on a tall one. */
+body[data-season="spring"] .hero-still {
+  background-image: url(assets/images/hero-spring-2027.webp?v=4ba72b38);
+  background-position: left 72%;
+  transform-origin: left bottom;
+}
+body[data-season="spring"] .hero { background: #ECE6DB; }
+body[data-season="spring"] .hero-still ~ .hero-overlay { background: none; }
+body[data-season="spring"] .hero-content {
+  position: absolute;
+  right: clamp(16px, 3.5vw, 90px);
+  width: 40%;
+  max-width: 620px;
+  margin-top: 8vh;
+  padding: 0;
+}
+body[data-season="spring"] .hero h1 {
+  font-size: clamp(30px, 4.1vw, 68px);
+  font-weight: 400;
+  color: #22304A;
+  text-shadow: none;
+}
+body[data-season="spring"] .hero h1 em { color: #9A4A47; }
+body[data-season="spring"] .hero-sub {
+  font-size: clamp(16px, 1.35vw, 21px) !important;
+  font-weight: 400;
+  color: #2F3D55;
+  text-shadow: none;
+}
+body[data-season="spring"] .hero-cta-row { flex-direction: row; }
+body[data-season="spring"] .hero-cta-row .btn-primary,
+body[data-season="spring"] .hero-cta-row .btn-outline { width: auto; padding: 16px 26px; }
+body[data-season="spring"] .hero .btn-primary { background: #2C3E50; border-color: #2C3E50; color: #fff; backdrop-filter: none; }
+body[data-season="spring"] .hero .btn-primary:hover { background: #22304A; }
+body[data-season="spring"] .hero .btn-outline { background: rgba(250,248,243,0.55); border-color: #22304A; color: #22304A; }
+body[data-season="spring"] .hero .btn-outline:hover { background: rgba(250,248,243,0.9); }
+body[data-season="spring"] .scroll-indicator span { color: rgba(34,48,74,0.75); }
+body[data-season="spring"] .scroll-line { background: rgba(34,48,74,0.55); }
+body[data-page="home"][data-season="spring"] .nav:not(.scrolled) .nav-logo img { filter: none; }
+body[data-page="home"][data-season="spring"] .nav:not(.scrolled) .nav-links a,
+body[data-page="home"][data-season="spring"] .nav:not(.scrolled) .nav-links a.is-active { color: #22304A; }
+body[data-page="home"][data-season="spring"] .nav:not(.scrolled) .nav-links a.is-active::after,
+body[data-page="home"][data-season="spring"] .nav:not(.scrolled) .nav-hamburger span { background: #22304A; }
+@media (max-aspect-ratio: 3/2) {
+  body[data-season="spring"] .hero-still {
+    background-image: url(assets/images/hero-spring-2027-tablet.webp?v=9cc7eca7);
+    background-position: left bottom;
+  }
+  body[data-season="spring"] .hero-content { margin-top: -6vh; width: 42%; }
+}
+@media (max-aspect-ratio: 5/4) {
+  body[data-season="spring"] .hero-still {
+    background-image: url(assets/images/hero-spring-2027-phone.webp?v=b425bb6f);
+    background-position: center bottom;
+    transform-origin: center bottom;
+  }
+  body[data-season="spring"] .hero-content {
+    position: relative;
+    right: auto;
+    align-self: flex-start;
+    width: 100%;
+    max-width: 640px;
+    margin-top: 0;
+    padding: clamp(150px, 21vh, 190px) 24px 0;
+  }
+  body[data-season="spring"] .hero h1 { font-size: clamp(32px, 5.6vw, 52px); margin-bottom: 12px; }
+  body[data-season="spring"] .hero-sub { line-height: 1.5; margin-bottom: 18px; }
+  body[data-season="spring"] .hero-cta-row { flex-wrap: nowrap; gap: 10px; }
+  body[data-season="spring"] .hero-cta-row .btn-primary,
+  body[data-season="spring"] .hero-cta-row .btn-outline { flex: 1; min-width: 0; max-width: 260px; padding: 13px 6px; font-size: 13px; letter-spacing: 0.05em; }
+}
+@media (max-aspect-ratio: 5/4) and (max-height: 700px) {
+  body[data-season="spring"] .hero-content { padding-top: 150px; }
+  body[data-season="spring"] .hero h1 { font-size: 30px; margin-bottom: 8px; }
+  body[data-season="spring"] .hero-sub { font-size: 15px !important; margin-bottom: 14px; }
+}
+@media (min-aspect-ratio: 3/2) and (max-height: 500px) {
+  body[data-season="spring"] .hero-content { margin-top: 16vh; }
+  body[data-season="spring"] .hero-sub { display: none; }
+  body[data-season="spring"] .hero-cta-row .btn-primary,
+  body[data-season="spring"] .hero-cta-row .btn-outline { min-width: 0; padding: 12px 14px; }
+}
+
 /* ═══════════════════════════════════════════════════════════
    2C. HOW TO WORK WITH US
    ═══════════════════════════════════════════════════════════ */
