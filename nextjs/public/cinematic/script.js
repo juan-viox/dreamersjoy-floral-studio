@@ -735,7 +735,7 @@
       var note = document.getElementById('valentineStatus');
       if (note) {
         note.textContent =
-          v.status === 'open' ? 'Orders are open through Friday, February 5'
+          v.status === 'open' ? 'Orders are open until Friday, February 5 at 1 PM'
           : v.status === 'before' ? 'Orders open Thursday, January 7'
           : 'Orders are now closed. Thank you.';
       }
